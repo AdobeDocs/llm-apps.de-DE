@@ -1,9 +1,9 @@
 ---
 title: Erstellen von Aktionen
 description: Generieren von Adobe-LLM-App-Aktionen von einer öffentlichen Website, Verfolgen des Generierungsfortschritts, Überprüfen der generierten Arbeit oder Auswählen der manuellen Aktionserstellung.
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1047'
+source-wordcount: '1074'
 ht-degree: 0%
 ---
 
@@ -15,13 +15,16 @@ ht-degree: 0%
 
 Aktionen sind die Funktionen, die Ihre App innerhalb einer LLM-Konversation bietet, z. B. Produkte finden, die Verfügbarkeit überprüfen oder einen Service buchen. Der Handler jeder Aktion führt die Aufgabe aus, und ein optionales Widget stellt das Ergebnis dar.
 
-Wählen [&#x200B; nach &quot;](/help/guides/create-app.md)&quot; aus, wie Aktionen auf der App-Seite erstellt werden sollen. Die automatische Generierung ist sowohl mit [!DNL LLM Apps] verwalteten Infrastruktur als auch mit Ihren eigenen Repositorys verfügbar.
+Wie Sie Aktionen erhalten, hängt davon ab, wie Sie [App erstellt haben](/help/guides/create-app.md):
 
-**In diesem Handbuch** Erfahren Sie, wie Sie Aktionen von Ihrer Website generieren oder selbst erstellen. Starten Sie für die automatische Generierung den -Prozess und überprüfen Sie die Ergebnisse, bevor Sie die App bereitstellen und testen.
+- **Playground-App** Die Plattform generiert die Aktionen von der eingegebenen Website, prüft sie und stellt die App automatisch für die Staging-Umgebung bereit. Wechseln Sie zu [Überprüfen der generierten Aktionen](#review-generated-actions) um sie zu überprüfen oder zu ändern.
+- **App mit Ihren eigenen Repositorys:** Sie aus, wie Sie Aktionen auf der App-Seite erstellen, wie unten beschrieben.
+
+**In diesem Handbuch** Erfahren Sie, wie Sie Aktionen von Ihrer Website generieren oder selbst erstellen und wie Sie generierte Aktionen vor der Bereitstellung und dem Testen der App überprüfen können.
 
 ## Auswählen, wie Aktionen erstellt werden
 
-Öffnen Sie Ihre App. Wenn Adobe die Infrastruktur noch vorbereitet, warten Sie, bis das Setup abgeschlossen ist.
+Diese Auswahl gilt für Apps mit eigenen Repositorys. Öffnen Sie die App-Seite.
 
 Im Abschnitt **[!UICONTROL Aktionen]** **[!UICONTROL Wie sollen Aktionen erstellt werden?]** Es gibt zwei Möglichkeiten:
 
@@ -30,7 +33,7 @@ Im Abschnitt **[!UICONTROL Aktionen]** **[!UICONTROL Wie sollen Aktionen erstell
 | **[!UICONTROL Aktionen automatisch erstellen]** | Sie möchten, dass die Plattform Ihre Website analysiert und vorgeschlagene Aktionen, Handler-Code, Tests und Widgets generiert. Dies ist der empfohlene Ausgangspunkt. |
 | **[!UICONTROL Ich erstelle selbst Aktionen]** | Sie möchten jede Aktion definieren und ihre Implementierung selbst bereitstellen. |
 
-Bei Auswahl der Infrastruktur im Assistenten zum Erstellen einer App wird keine dieser Optionen für Sie ausgewählt.
+Beim Erstellen der App wird keine dieser Optionen für Sie ausgewählt.
 
 ## Aktionen von einer Website generieren {#generate-from-website}
 
@@ -77,7 +80,7 @@ Wenn die Generierung einen Fehler meldet, lesen Sie den sichtbaren Fehler durch 
 1. Wählen Sie auf der **[!UICONTROL Aktionen]** die Option **[!UICONTROL Überprüfen]** für eine Aktion aus, die bereit ist.
 2. Überprüfen Sie die Beschreibung, die Eingabeparameter, die Anmerkungen, die Sichtbarkeit und den generierten Handler der Aktion.
 3. Überprüfen Sie die Widget-Konfiguration und die Vorschau, wenn die Aktion über ein Widget verfügt.
-4. Überprüfen des generierten Codes und der Tests. Bei [!DNL LLM Apps] verwalteten Infrastruktur öffnet die Plattform Pull-Anforderungen. Bei Ihren eigenen Repositorys verschiebt sie eine Verzweigung in jedes Repository. Überprüfen Sie, was Beispielverhalten ist und was durch echte Integrationen ersetzt werden muss.
+4. Überprüfen des generierten Codes und der Tests. In einer Playground-App öffnet die Plattform Pull-Anforderungen. Bei Ihren eigenen Repositorys sendet sie eine Verzweigung an jedes Repository. Überprüfen Sie, was Beispielverhalten ist und was durch echte Integrationen ersetzt werden muss.
 5. Wenn die Aktion fertig ist, wählen Sie **[!UICONTROL Als geprüft markieren]** aus.
 6. Kehren Sie zur Aktionsliste zurück und wiederholen Sie den Vorgang für die verbleibenden Aktionen.
 
@@ -85,7 +88,7 @@ Der Editor für gespeicherte Aktionen trennt **[!UICONTROL Aktionsdetails]**, **
 
 ![Erzeugte Aktionsüberprüfung - Push-Verzweigung“ erklärt, wie die Verzweigung mit den Editor-Registerkarten zusammengeführt wird und als geprüft markiert wird](/help/assets/guide-creating-actions/generated-action-review.png)
 
-Wenn Sie **[!UICONTROL Als geprüft markieren]** markieren, werden die generierten Änderungen zusammengeführt, wenn keine Zusammenführungsblocker mehr vorhanden sind: Pull-Anforderungen mit [!DNL LLM Apps] verwalteten Infrastruktur, Verzweigungen mit Ihren eigenen Repositorys. Wenn eine offene Pull-Anfrage die Überprüfung blockiert, lösen Sie die Blockierung und versuchen Sie es erneut. Keine Implementierung mit nicht behobenen Code-Generierungs- oder Zusammenführungsfehlern genehmigen
+Wenn Sie **[!UICONTROL Als geprüft markieren]** markieren, werden die generierten Änderungen zusammengeführt, wenn keine Zusammenführungsblocker mehr übrig sind: Anfragen in einer Playground-App abrufen, mit eigenen Repositorys verzweigen. Wenn eine offene Pull-Anfrage die Überprüfung blockiert, lösen Sie die Blockierung und versuchen Sie es erneut. Keine Implementierung mit nicht behobenen Code-Generierungs- oder Zusammenführungsfehlern genehmigen
 
 Mit Ihren eigenen Repositorys kann Ihr Team die Verzweigung auch mit einem eigenen Prozess zusammenführen, z. B. einer Pull- oder Zusammenführungsanfrage, bevor Sie **[!UICONTROL Als geprüft markieren]** auswählen. Wenn die Plattform den Zweig selbst nicht zusammenführen kann, z. B. weil der Zielzweig geschützt ist oder der Zweig Konflikte aufweist, zeigt die Überprüfung an, welcher Zweig in welche Basis zusammengeführt werden soll. Fusionieren Sie es und wählen Sie dann erneut **[!UICONTROL Als geprüft]**.
 
@@ -114,4 +117,4 @@ Nach Überprüfung der erstellten Arbeit:
 2. Testen Sie sie in [ChatGPT](/help/guides/test-in-chatgpt.md) oder [Claude](/help/guides/test-in-claude.md) mithilfe der Staging-MCP-Server-URL.
 3. Testaufforderungen, die jeder Aktion entsprechen, und nicht verwandte Aufforderungen, die diese Aktion nicht aufrufen. Überprüfen Sie sowohl die Textantwort als auch die Widget-Interaktionen.
 
-Bevor Sie die App für Kundinnen und Kunden verfügbar machen, [&#x200B; Sie „die Handler anpassen](/help/guides/customize-handler.md), um Ihre APIs zu verbinden und [die Widgets anzupassen](/help/guides/widgets.md). Testen Sie die App in „Staging“, um zu bestätigen, dass sie erwartungsgemäß funktioniert. Bereitstellung in der Produktion erst nach erfolgreichem Test.
+Bevor Sie die App für Kundinnen und Kunden verfügbar machen, [ Sie „die Handler anpassen](/help/guides/customize-handler.md), um Ihre APIs zu verbinden und [die Widgets anzupassen](/help/guides/widgets.md). Testen Sie die App in „Staging“, um zu bestätigen, dass sie erwartungsgemäß funktioniert. Bereitstellung in der Produktion erst nach erfolgreichem Test.

@@ -1,9 +1,9 @@
 ---
 title: Vorhandene App aktualisieren
 description: Aktualisieren Sie die Laufzeitumgebung und EDS-SDK einer älteren Adobe LLM-App, bevor Sie Adobe Analytics oder Customer Journey Analytics aktivieren.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '803'
+source-wordcount: '806'
 ht-degree: 0%
 ---
 
@@ -19,9 +19,9 @@ Verwenden Sie dieses Handbuch nur, wenn Ihre App `@adobe/llm-apps-runtime` vor 1
 
 ## Voraussetzungen {#before-you-begin}
 
-Sie benötigen Zugriff auf das Handler-Repository und - bei Apps mit EDS-Widgets - auf das mit Ihrer App verknüpfte EDS-Repository. Wenn Ihre App [!DNL LLM Apps] verwaltete Infrastruktur verwendet, fordern Sie Code-Zugriff an, bevor Sie Aktualisierungen vornehmen. Siehe [Verwenden  [!DNL LLM Apps]  verwalteten Infrastruktur](/help/guides/create-app.md#adobe-managed-infrastructure).
+Sie benötigen Zugriff auf das Handler-Repository und - bei Apps mit EDS-Widgets - auf das mit Ihrer App verknüpfte EDS-Repository. Laden Sie sich für eine Playground[App als Partner ein, ](/help/guides/create-app.md#playground-repository-access) Sie Aktualisierungen vornehmen. Siehe [Arbeiten in den Playground-Repositorys](/help/guides/create-app.md#playground-repository-access).
 
-Das Erstellen einer anderen App ist nicht erforderlich. Aktualisieren Sie nur die Komponenten, die sich unter den unterstützten Versionen befinden. Sie können eine bestehende Adobe-Konfiguration wiederverwenden, die den [Analytics-Setup-Anforderungen“ &#x200B;](/help/guides/analytics-setup.md#setup-checklist).
+Das Erstellen einer anderen App ist nicht erforderlich. Aktualisieren Sie nur die Komponenten, die sich unter den unterstützten Versionen befinden. Sie können eine bestehende Adobe-Konfiguration wiederverwenden, die den [Analytics-Setup-Anforderungen“ ](/help/guides/analytics-setup.md#setup-checklist).
 
 Für Apps mit EDS-Widgets veröffentlichen und überprüfen Sie zunächst das SDK-Update, führen Sie dann das Laufzeitupdate zusammen und stellen Sie die App erneut bereit. Die beiden Repository-Aktualisierungen können unabhängig voneinander vorbereitet werden, aber beide müssen verfügbar sein, bevor Sie die Analytics-fähige Bereitstellung testen.
 
@@ -90,6 +90,6 @@ Nach jeder Aktualisierungsmethode die Aktualisierung per Push übertragen und in
 
 Kehren Sie zu [Einrichten von Adobe Analytics und Customer Journey Analytics](/help/guides/analytics-setup.md) zurück. Alle Apps müssen Analytics aktivieren und bereitstellen, um Ereignisse zu erfassen. Beim Upgrade von Runtime oder SDK allein wird die Erfassung nicht aktiviert.
 
-Stellen Sie nach dem Speichern der Analytics-Einstellungen das Staging bereit und [&#x200B; Sie (neue Aktionsaufruf- und Widget-Interaktionsereignisse), &#x200B;](/help/guides/analytics-setup.md#verify) Sie es für die Produktion bereitstellen. Bestätigen Sie, dass die Aktion und das Widget weiterhin funktionieren und dass eine einzelne Link-Auswahl ein Widget-Interaction-Ereignis erzeugt.
+Stellen Sie nach dem Speichern der Analytics-Einstellungen das Staging bereit und [ Sie (neue Aktionsaufruf- und Widget-Interaktionsereignisse), ](/help/guides/analytics-setup.md#verify) Sie es für die Produktion bereitstellen. Bestätigen Sie, dass die Aktion und das Widget weiterhin funktionieren und dass eine einzelne Link-Auswahl ein Widget-Interaction-Ereignis erzeugt.
 
 Analytics beginnt mit der Erfassung neuer Interaktionen nach der Analytics-fähigen Bereitstellung. Beim Upgrade werden Interaktionen, die vor der Aktivierung der Sammlung aufgetreten sind, nicht rekonstruiert.

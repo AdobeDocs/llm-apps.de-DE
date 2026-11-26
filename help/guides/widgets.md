@@ -1,9 +1,9 @@
 ---
 title: Anpassen eines generierten EDS-Widgets
 description: Das automatisch von Adobe LLM-Apps erstellte Edge Delivery Services-Widget verstehen und anpassen.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1163'
+source-wordcount: '1165'
 ht-degree: 0%
 ---
 
@@ -25,7 +25,7 @@ Testen Sie zunächst das generierte Widget. Passen Sie dann den Datenvertrag, di
 
 ## Erstelltes Widget suchen
 
-Öffnen Sie das beim Einrichten der [&#x200B; angeschlossene EDS-Repository](/help/guides/create-app.md). Wenn Sie [!DNL LLM Apps] verwaltete Infrastruktur verwenden, fordern Sie den Code-Zugriff an, bevor Sie fortfahren. Jedes erzeugte Widget ist ein EDS-Block:
+Öffnen Sie das verbundene EDS-Repository, wenn Sie [die App erstellt haben](/help/guides/create-app.md). Für eine Playground-App [laden Sie sich zuerst als ](/help/guides/create-app.md#playground-repository-access) ein. Jedes erzeugte Widget ist ein EDS-Block:
 
 ```text
 blocks/
@@ -68,7 +68,7 @@ Die Einbettungskomponente ruft den `.plain.html` Inhalt der Widget-Seite ab und 
 - Rufen Sie eine weitere Aktion mit `bridge.callTool()` auf.
 - Lassen Sie die Größe mit der `bridge.autoResize()` synchronisiert.
 
-In diesem Handbuch werden die gängigen Bridge-Methoden behandelt. Die vollständige API finden Sie [&#128279;](https://www.npmjs.com/package/@adobe/llmapps-sdk) dem `@adobe/llmapps-sdk`-Paket .
+In diesem Handbuch werden die gängigen Bridge-Methoden behandelt. Die vollständige API finden Sie ](https://www.npmjs.com/package/@adobe/llmapps-sdk) dem [`@adobe/llmapps-sdk`-Paket .
 
 Informationen zum direkten Öffnen eines vorbereiteten Widgets neben einer Unterhaltung oder als Datei-Viewer auf unterstützten OpenAI-Clients finden Sie unter [Konfigurieren von ChatGPT-Erweiterungen](/help/guides/chatgpt-extensions.md). In diesem Handbuch werden die Einrichtung und die Anforderungen der Benutzeroberfläche erläutert. Für die Dateiverarbeitung, den Auswahlkontext, Deep-Links und Rich-Message-Steuerelemente ist die Implementierung von Widgets erforderlich. Durch Aktivieren einer Erweiterung wird dieses Verhalten nicht automatisch hinzugefügt. Überprüfen Sie die Host-Funktionen, bevor Sie optionale APIs verwenden. Die separate `bridge.chatgpt`-API ist nur in ChatGPT verfügbar und wird an anderer Stelle `null`. Sie ist nicht mit der Standard-Bridge-API identisch.
 
@@ -220,4 +220,4 @@ Die EDS-Veröffentlichung ist von der App-Bereitstellung getrennt. Wenn die Stag
 
 ## Andere EDS-Setups
 
-Wenn Sie Aktionen selbst erstellt haben oder eine kompatible vorhandene EDS-Site integrieren möchten, lesen Sie [Eigenes EDS-Projekt &#x200B;](/help/guides/bring-your-own-eds.md).
+Wenn Sie Aktionen selbst erstellt haben oder eine kompatible vorhandene EDS-Site integrieren möchten, lesen Sie [Eigenes EDS-Projekt ](/help/guides/bring-your-own-eds.md).

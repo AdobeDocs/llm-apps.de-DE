@@ -1,7 +1,7 @@
 ---
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1180'
+source-wordcount: '1179'
 ht-degree: 0%
 ---
 # Agent-gesteuertes Screenshot-Verfahren
@@ -68,7 +68,7 @@ Erfasst zugängliche Status und meldet den fehlenden Status.
 
 Wenn neue Ressourcen benötigt werden, bestätigen Sie die Zielorganisation, die Website,
 Infrastrukturoption, AEM-Programm und Befestigungsname vor der Erstellung. für
-Mit LLM Apps verwaltete Infrastruktur, lassen Sie die Plattform die Repositorys erstellen. Für die
+Mit einer Playground-App kann die Plattform die Repositorys erstellen. Für die
 Pfad zum eigenen Repository, zwei leere Repositorys verwenden und Genehmigung einholen, bevor
 Die Validierung initialisiert sie.
 

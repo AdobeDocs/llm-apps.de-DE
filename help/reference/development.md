@@ -1,9 +1,9 @@
 ---
 title: Lokale Handler-Entwicklung und -Tests
 description: Handler-Projektstruktur, lokale Serverbefehle, MCP-Tests und Komponententests für Adobe LLM-Apps.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '677'
+source-wordcount: '680'
 ht-degree: 0%
 ---
 
@@ -21,7 +21,7 @@ Verwenden Sie diese Referenz, während Sie Handler lokal entwickeln. Den Handler
 - npm.
 - Ein lokaler Klon des verknüpften Handler-Repositorys
 
-Fordern Sie für [!DNL LLM Apps] verwaltete Infrastruktur den Repository-Zugriff an, bevor Sie dieser Referenz folgen. Für die lokale Handler-Ausführung sind keine Adobe-Anmeldeinformationen erforderlich, für geschützte Upstream-Services ist jedoch weiterhin ein eigener autorisierter Zugriff erforderlich.
+Für eine Playground-App [laden Sie sich als Mitarbeiter ein](/help/guides/create-app.md#playground-repository-access) bevor Sie dieser Referenz folgen. Für die lokale Handler-Ausführung sind keine Adobe-Anmeldeinformationen erforderlich, für geschützte Upstream-Services ist jedoch weiterhin ein eigener autorisierter Zugriff erforderlich.
 
 ## Projektstruktur
 
@@ -115,7 +115,7 @@ node server/local.js \
   --param GREETING_PREFIX=Howdy
 ```
 
-Geben Sie sowohl das JSON-Manifest als auch den benannten Wert an. Schließen Sie beim Testen seines normalen `(args, extra)`-Vertrags den Handler in lokale `actions.json` mit einem Eingabeschema ein. Die Befehlszeilenflags laden keine App-Einstellungen von der Plattform. Siehe [Konfigurieren von App-Variablen und &#x200B;](/help/guides/app-variables.md)&quot; für umgebungsspezifische Bereitstellungseinstellungen.
+Geben Sie sowohl das JSON-Manifest als auch den benannten Wert an. Schließen Sie beim Testen seines normalen `(args, extra)`-Vertrags den Handler in lokale `actions.json` mit einem Eingabeschema ein. Die Befehlszeilenflags laden keine App-Einstellungen von der Plattform. Siehe [Konfigurieren von App-Variablen und ](/help/guides/app-variables.md)&quot; für umgebungsspezifische Bereitstellungseinstellungen.
 
 ### Testen mit cURL
 
