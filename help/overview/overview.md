@@ -77,6 +77,6 @@ Erstellen Sie Ihre App in drei Schritten:
 2. [Erstellen Sie Ihre Aktionen](/help/guides/creating-actions.md). Eine Playground-App generiert, prüft und stellt ihre Aktionen automatisch im Staging bereit. Für eine App mit eigenen Repositorys sollten Sie die Plattform Ihre Website analysieren und Aktionen generieren lassen oder sie selbst erstellen.
 3. [Bereitstellen und Testen der App](/help/guides/deploy-your-app.md). Überprüfen Sie die generierte Arbeit, stellen Sie sie in einer unterstützten LLM-Plattform bereit und testen Sie sie.
 
-Die automatische Generierung bietet einen Ausgangspunkt mit dem Beispielverhalten. Bevor Sie die App für Kunden verfügbar machen, [ Sie Ihre Handler mit Ihren Systemen ](/help/guides/customize-handler.md) und [ Sie die Widgets ](/help/guides/widgets.md).
+Die automatische Generierung bietet einen Ausgangspunkt mit dem Beispielverhalten. Bevor Sie die App für Kunden verfügbar machen, [&#x200B; Sie Ihre Handler mit Ihren Systemen &#x200B;](/help/guides/customize-handler.md) und [&#x200B; Sie die Widgets &#x200B;](/help/guides/widgets.md).
 
 Informationen zum Erstellen von Berichten über Ihre App in Ihrem eigenen [!DNL Adobe Analytics] oder [!DNL Customer Journey Analytics] finden Sie unter [Einrichten von Adobe Analytics und Customer Journey Analytics](/help/guides/analytics-setup.md).

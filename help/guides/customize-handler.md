@@ -19,7 +19,7 @@ Die Plattform erstellt für jede generierte Aktion einen funktionierenden Handle
 
 ## Ermittelten Handler suchen
 
-Öffnen Sie das Handler-Repository, das beim Erstellen [ App verbunden ](/help/guides/create-app.md). Für eine Playground-App [laden Sie sich zuerst als ](/help/guides/create-app.md#playground-repository-access) ein.
+Öffnen Sie das Handler-Repository, das beim Erstellen [&#x200B; App verbunden &#x200B;](/help/guides/create-app.md). Für eine Playground-App [laden Sie sich zuerst als &#x200B;](/help/guides/create-app.md#playground-repository-access) ein.
 
 ```text
 actions/

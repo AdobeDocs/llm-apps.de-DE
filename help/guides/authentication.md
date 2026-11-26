@@ -19,7 +19,7 @@ Aktivieren Sie die Authentifizierung, wenn eine Aktion wissen muss, welcher Endb
 
 **In diesem Handbuch:** Erfahren Sie, wie Sie Ihren Identitätsanbieter verbinden und auswählen, welche Aktionen eine Anmeldung erfordern. Verwenden Sie die verifizierte Identität in Ihren Handlern, stellen Sie die App bereit und testen Sie die Anmeldung und geschützte Aktionen.
 
-Die Einrichtung der Authentifizierung ist eine erweiterte Aufgabe. Führen Sie [ zuerst die Schritte ](/help/guides/create-app.md)Erstellen der App[ Erstellen von Aktionen](/help/guides/creating-actions.md) und [Bereitstellen der App](/help/guides/deploy-your-app.md) aus.
+Die Einrichtung der Authentifizierung ist eine erweiterte Aufgabe. Führen Sie [&#x200B; zuerst die Schritte &#x200B;](/help/guides/create-app.md)Erstellen der App[&#x200B; Erstellen von Aktionen](/help/guides/creating-actions.md) und [Bereitstellen der App](/help/guides/deploy-your-app.md) aus.
 
 ## Funktionsweise
 
@@ -87,7 +87,7 @@ Die Schritte variieren je nach Anbieter. Konfigurieren Sie die folgenden vier El
 ## Authentifizierung aktivieren
 
 1. Wählen Sie in der linken Navigation **[!UICONTROL Einstellungen]** aus und öffnen Sie dann die Registerkarte **[!UICONTROL Authentifizierung]**.
-2. Wählen Sie in **** die Option **[!UICONTROL Staging]** oder **[!UICONTROL Produktion]**.
+2. Wählen Sie in **&#x200B;**&#x200B;die Option **[!UICONTROL Staging]** oder **[!UICONTROL Produktion]**.
 3. Aktivieren Sie **[!UICONTROL Authentifizierung aktivieren]**.
 4. Geben **[!UICONTROL unter &quot;]**&quot; Folgendes ein:
    - **[!UICONTROL Aussteller]** - Die HTTPS-Aussteller-URL Ihres Identitätsanbieters, die auch der Wert ist, den sie in den `iss` jedes Tokens eingibt. Die Plattform benötigt diese URL und veröffentlicht den Herausgeber als Autorisierungs-Server der App für die LLM-Client-Erkennung. Jede App unterstützt einen Identitätsanbieter.
