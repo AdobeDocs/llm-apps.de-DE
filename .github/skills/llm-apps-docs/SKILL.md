@@ -1,9 +1,9 @@
 ---
 name: llm-apps-docs
 description: Erstellen, überprüfen und validieren Sie die Dokumentation zu Adobe LLM Apps, wenden Sie die redaktionellen Standards an und erfassen Sie aktuelle Screenshots der Benutzeroberfläche durch die Browser-Automatisierung. Verwenden Sie für lm-apps.en-Artikel, Navigation, Screenshots und Offline-Review-Bundles.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1382'
+source-wordcount: '1464'
 ht-degree: 0%
 ---
 
@@ -40,8 +40,9 @@ Nur das Verhalten, das von den verfügbaren Beweisen unterstützt wird.
 
 ## Authoring-Regeln
 
-- Führen Sie Erstbenutzende durch die Einrichtung **Infrastruktur** und dann **Aktionen erstellen**. Der Assistent zum Erstellen einer App richtet nur die Infrastruktur ein. **[!UICONTROL Aktionen automatisch erstellen]** und **[!UICONTROL Meine Aktionen erstellen]** Beginnen Sie anschließend auf der App-Seite mit der Erstellung einer Website-basierten Aktion. Verwenden Sie **LLM Apps Managed Infrastructure** für die Option **[!UICONTROL Let us handle it]** in der Benutzeroberfläche.
-- Beschreiben Sie die von LLM Apps verwaltete Infrastruktur neutral, wie sie von Adobe erstellt und verwaltet wird. Sie sollten sie nicht als Testversion, temporäre Einrichtung oder produktionsfremde Option kennzeichnen und keine unbestätigten Behauptungen zur Produktionseignung aufstellen.
+- Führen Sie Erstbenutzer durch **Erstellen Sie Ihre App**. Die Begrüßungsseite bietet **[!UICONTROL Im Playground ausprobieren]** (eine Playground-App: Adobe hostet die Repositorys, generiert Aktionen von einer Website, prüft sie und stellt sie automatisch im Staging bereit) und **[!UICONTROL LLM-App erstellen]** (ein dreistufiger Assistent mit den eigenen Repositorys der Benutzenden, der zu Cloud Manager hinzugefügt wurde). Bei Apps mit eigenen Repositorys starten **[!UICONTROL Aktionen automatisch erstellen]** und **[!UICONTROL Meine Aktionen erstellen]** anschließend auf der App-Seite die Erstellung einer Website-basierten Aktion. Fahren Sie mit **Aktionen erstellen** fort.
+- Rufen Sie die von Adobe gehostete Option **Playground** auf (früher „LLM Apps Managed Infrastructure“ / **Let us handle it**, die in der Benutzeroberfläche nicht mehr vorhanden ist). Beschreiben Sie dies mit den eigenen Behauptungen der Benutzeroberfläche: Eine bereit zum Testen stehende App in einer Sandbox-Umgebung, die die Produktions-Website, Programme oder Konfigurationen nicht ändert, und dass die Migration einer Playground-App zu eigenen Repositorys noch nicht verfügbar ist. Keine anderen Angaben zur Förderfähigkeit machen.
+- Playground-Benutzer erhalten selbst Repository-Zugriff unter **[!UICONTROL Einstellungen]** > **[!UICONTROL Allgemein]** > **[!UICONTROL Repository-Zugriff]** (GitHub-Mitarbeiter). Weisen Sie sie nicht an, Code-Zugriff anzufordern.
 - Organisieren Sie die Navigation um Journey und Ergebnisse der Benutzenden, nicht um Implementierungsthemen.
 - Verwenden Sie am Anfang jedes Handbuchs **In diesem Handbuch:** gefolgt von einem oder zwei einfachen Sätzen, die die Aufgabe und den nächsten Schritt erläutern. „Learn how to…“ Über zukunftssichere Versprechen. Verwenden Sie keine **Journey:**-Beschriftungen oder durch Pfeile getrennte Schrittlisten.
 - Verwenden Sie keine internen Codenamen (z. B. „Onboarding-Agent„) in kundenorientierten Dokumenten. Diese Funktion wird nie in der Produkt-Benutzeroberfläche verfügbar gemacht. Beschreiben Sie sie allgemein (z. B. „die Plattform„) und verwenden Sie die aktuelle Kopie der Benutzeroberfläche, z. B **[!UICONTROL „Meine Aktionen erstellen]** für Steuerelemente.

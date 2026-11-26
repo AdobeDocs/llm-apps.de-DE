@@ -1,9 +1,9 @@
 ---
 title: Anpassen eines generierten Aktionshandlers
 description: Machen Sie sich mit dem Adobe-LLM-Apps-Handler-Vertrag vertraut, ersetzen Sie generierte Beispieldaten und halten Sie die Handler-Ausgabe an sein Widget ausgerichtet.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '895'
+source-wordcount: '897'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,7 @@ Die Plattform erstellt für jede generierte Aktion einen funktionierenden Handle
 
 ## Ermittelten Handler suchen
 
-Öffnen Sie das Handler-Repository, das während der [Infrastruktureinrichtung“ verbunden &#x200B;](/help/guides/create-app.md). Wenn Sie [!DNL LLM Apps] verwaltete Infrastruktur verwenden, fordern Sie den Code-Zugriff an, bevor Sie fortfahren.
+Öffnen Sie das Handler-Repository, das beim Erstellen [&#x200B; App verbunden &#x200B;](/help/guides/create-app.md). Für eine Playground-App [laden Sie sich zuerst als &#x200B;](/help/guides/create-app.md#playground-repository-access) ein.
 
 ```text
 actions/

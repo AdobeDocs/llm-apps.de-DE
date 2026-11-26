@@ -1,9 +1,9 @@
 ---
 title: Fehlerbehebung bei Adobe LLM-Apps
 description: Beheben von Problemen mit der allgemeinen Infrastruktur, der Aktionserstellung, dem Handler, dem Widget, der Bereitstellung, der Authentifizierung und der LLM-Plattformverbindung.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1602'
+source-wordcount: '1674'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,8 @@ Beginnen Sie mit dem beobachtbaren Symptom. Geben Sie während der Fehlerbehebun
 
 | Symptom | Was Sie versuchen sollten |
 |---------|-------------|
-| [!DNL LLM Apps] Einrichtung der verwalteten Infrastruktur schlägt fehl | Lesen Sie den Fehler unter **Setup fehlgeschlagen** und wählen Sie dann **Wiederholen** aus. Wenn die Seite den Fortschritt nicht überprüfen kann, wählen Sie **Erneut überprüfen**; die Einrichtung wird im Hintergrund fortgesetzt |
+| Einrichtung der Playground-App schlägt fehl | Lesen Sie den Fehler unter **[!UICONTROL Setup wurde nicht abgeschlossen]** und wählen Sie dann **[!UICONTROL Wiederholen]** aus. Wenn die Seite den Fortschritt nicht überprüfen kann, wählen Sie **[!UICONTROL Erneut überprüfen]**; die Einrichtung wird im Hintergrund fortgesetzt. Wenn **[!UICONTROL Ihre App nicht im Staging bereitgestellt wurde]** angezeigt wird, überprüfen Sie die Aktionen und stellen Sie die App selbst bereit. Siehe [Erstellen einer Playground-App](/help/guides/create-app.md#playground-setup) |
+| **[!UICONTROL Website überprüfen]** Website nicht erreichbar | Vergewissern Sie sich, dass es sich bei der Adresse um eine öffentliche HTTPS-Website handelt, die ohne Anmeldung geladen wird, und überprüfen Sie sie erneut. Die Prüfung öffnet die Site auf die gleiche Weise wie die Aktionserstellung. Siehe [Erstellen einer Playground-App](/help/guides/create-app.md#playground) |
 | Kein AEM-Programm verfügbar | Bitten Sie Ihren Administrator um Programmzugriff. Wenn das Laden fehlgeschlagen ist, wählen Sie **Programme erneut laden** |
 | Neue Repositorys werden nicht angezeigt | Fügen Sie das Repository dem Cloud Manager-Programm als privates Repository hinzu, warten Sie, bis der Status **Bereit** ist, und öffnen Sie dann die Repository-Liste erneut. Von Adobe in Cloud Manager gehostete Repositorys werden nicht unterstützt |
 | Keine Edge Delivery Services-Site verknüpft | Ein Widget-Repository, das sich nicht auf GitHub befindet, muss mit einer EDS-Site in Cloud Manager mit Bring Your Own Git verknüpft sein. Verknüpfen Sie es und wählen Sie dann erneut **Repository**. Siehe [Eigenes Git mitbringen](https://www.aem.live/developer/byo-git) |
@@ -27,7 +28,7 @@ Beginnen Sie mit dem beobachtbaren Symptom. Geben Sie während der Fehlerbehebun
 | AEM-Site-Setup oder Zugriffsvalidierung schlägt fehl (GitHub-Widget-Repository) | Folgen Sie [Einrichten des Site-Zugriffs für AEM](/help/guides/create-app.md#aem-site-access). Für eine neue Code-Sync-Installation schließen Sie den Bestätigungsseiten-Assistenten ab. Behalten Sie für eine bestehende Site die Installation bei und bitten Sie einen Site-Administrator, Ihrem Adobe-Konto über den AEM-Benutzeradministrator Zugriff `admin` gewähren. Vergewissern Sie sich, dass die Code-Synchronisierung das Widget-Repository abdeckt, und wählen Sie dann **AEM-Setup validieren** |
 | DAC-Schreibzugriff ist erforderlich | Bitten Sie einen DAM-Organisationsadministrator, dem in LLM-Apps verwendeten Adobe-Konto Schreibzugriff auf alle Inhalte der Site zu gewähren. Befolgen Sie [Schreibzugriff für DAM gewähren](/help/guides/create-app.md#da-write-access), melden Sie sich mit diesem Konto an und wählen Sie dann **AEM-Setup validieren** aus. AEM-Site-Rollen gewähren keine DAM-Berechtigungen |
 | Zugriff auf AEM oder DAM konnte nicht verifiziert werden | Versuchen Sie **AEM-Setup validieren** erneut, um einen temporären Überprüfungsfehler zu ermitteln. Wenn die Nachricht stattdessen eine Zugriffsverweigerung meldet, korrigieren Sie die AEM- oder DAM-Berechtigungen anhand der obigen Anweisungen, bevor Sie es erneut versuchen |
-| Beim Erstellen der App wurden keine Aktionen generiert | Bei der App-Erstellung wird nur die Infrastruktur eingerichtet. Wählen Sie auf der App-Seite **Aktionen automatisch erstellen**, geben Sie **Ihre Website** ein und wählen Sie **Meine Aktionen erstellen**. Siehe [Erstellen von Aktionen](/help/guides/creating-actions.md) |
+| Das Erstellen einer App mit eigenen Repositorys hat keine Aktionen generiert | Beim Erstellen der App werden nur die Repositorys eingerichtet. Wählen Sie auf der App-Seite **[!UICONTROL Aktionen automatisch erstellen]**, geben Sie **[!UICONTROL Ihre Website]** ein und wählen Sie **[!UICONTROL Meine Aktionen erstellen]**. Siehe [Erstellen von Aktionen](/help/guides/creating-actions.md). Playground-Apps generieren Aktionen automatisch |
 | Aktionen werden noch generiert | Die Benutzeroberfläche schätzt, dass bis zu 30 Minuten für die Generierung benötigt werden. Den Fortschritt auf der Seite Aktionen verfolgen oder die Seite verlassen und später zurückkehren |
 | Fehlgeschlagene Erzeugung von Aktionsberichten | Vergewissern Sie sich, dass die Website über HTTPS öffentlich ist und dass der Repository-Zugriff für Ihre eigenen Repositorys weiterhin gültig ist. Wenden Sie sich mit der sichtbaren Fehlermeldung an das LLM Apps-Team, wenn das Problem weiterhin besteht |
 

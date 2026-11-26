@@ -1,9 +1,9 @@
 ---
 title: Erstellen einer neuen Aktion
-description: Definieren Sie Aktionsmetadaten, implementieren Sie den Handler, verbinden Sie ein EDS-Widget, testen Sie es und stellen Sie es mit Adobe LLM-Apps bereit.
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+description: Definieren Sie eine Aktion in Adobe-LLM-Apps, erstellen Sie dann ihren Handler und ihr EDS-Widget mit einem KI-Kodierungs-Assistenten oder von Hand, testen Sie sie und stellen Sie sie bereit.
+source-git-commit: a01299ed1498ad865a87dffed1d956e049a76586
 workflow-type: tm+mt
-source-wordcount: '1582'
+source-wordcount: '2431'
 ht-degree: 0%
 ---
 
@@ -17,21 +17,102 @@ ht-degree: 0%
 >
 >In diesem Handbuch wird von einer grundlegenden Vertrautheit mit Adobe Edge Delivery Services (EDS) ausgegangen. Wenn Sie neu bei EDS sind, lesen Sie zunächst das [EDS-Entwickler-Tutorial](https://www.aem.live/developer/tutorial) und [Erkunden von Blöcken](https://www.aem.live/docs/exploring-blocks) um die Grundlagen - Blöcke, die `decorate` und die EDS-Projektstruktur - zu lernen, bevor Sie ein Widget verbinden.
 
-Fügen Sie eine Funktion hinzu, die von der Plattform nicht erstellt wurde. Definieren Sie die Aktion in [!DNL LLM Apps], schreiben Sie den Handler in das verknüpfte Repository und fügen Sie bei Bedarf ein Widget hinzu.
+Fügen Sie eine Funktion hinzu, die von der Plattform nicht erstellt wurde. Definieren Sie die Aktion in [!DNL LLM Apps], erstellen Sie dann ihren Handler und, falls die Aktion ein visuelles Ergebnis zeigt, ihr Widget.
 
-**In diesem Handbuch** Erfahren Sie, wie Sie eine Aktion definieren, ihren Handler implementieren und ein optionales Widget verbinden. Testen Sie die Aktion lokal, stellen Sie die App bereit und versuchen Sie die Aktion in einer unterstützten LLM-Plattform.
+**In diesem Handbuch** Erfahren Sie, wie Sie eine neue Aktion mit einem KI-Kodierungs-Assistenten erstellen, der den Handler und das Widget für Sie schreibt und überprüft. In den folgenden Abschnitten werden die einzelnen Teile ausführlich erläutert, um sie zu überprüfen oder von Hand zu erstellen.
 
-Beginnen Sie bei Ihrer ersten Mobile App mit [Einrichten der Infrastruktur](/help/guides/create-app.md) und [Erstellen von Aktionen](/help/guides/creating-actions.md). Im Handbuch Aktionen erstellen werden die automatische Erstellung auf einer Website und die manuelle Erstellung erläutert.
+Beginnen Sie Ihre erste Mobile App mit [Erstellen Sie Ihre Mobile App](/help/guides/create-app.md) und klicken Sie auf [Aktionen erstellen](/help/guides/creating-actions.md). Im Handbuch Aktionen erstellen werden die automatische Erstellung auf einer Website und die manuelle Erstellung erläutert.
 
 ## Voraussetzungen
 
 Sie benötigen:
 
-- Eine vorhandene LLM-App.
-- Ein verknüpftes Handler-Repository.
-- Ein lokaler Klon des Repositorys mit installierten Abhängigkeiten.
-- Ein EDS-Projekt, wenn die Aktion ein Widget anzeigt.
-- Eine klare API oder Datenquelle für Produktionsergebnisse.
+- Eine LLM-App.
+- Zugriff auf die Handler- und EDS-Repositorys der App. Für eine Playground-App [laden Sie sich als Mitarbeiter &#x200B;](/help/guides/create-app.md#playground-repository-access).
+
+## Wie eine Aktion zusammenpasst
+
+Eine Aktion besteht aus bis zu vier Teilen, die sich jeweils an unterschiedlichen Orten befinden:
+
+| Teil | Wo sie lebt | Funktion |
+|---|---|---|
+| Aktionsmetadaten | [!DNL LLM Apps] Benutzeroberfläche | Name, Code-Kennung, Beschreibung, Eingabeparameter und Widget-Einstellungen. Die LLM-Plattform verwendet die Beschreibung, um zu entscheiden, wann die Aktion aufgerufen werden soll. |
+| Handler | Handler-Repository, `actions/<code-identifier>/index.js` | Wird ausgeführt, wenn die LLM-Plattform die Aktion aufruft. Gibt Text in `content` und Daten für das Widget in `structuredContent` zurück. |
+| Widget-Block | EDS-Repository, `blocks/<code-identifier>/` | Rendert die `structuredContent` des Handlers innerhalb der LLM-Plattform. |
+| Widget-Seite | Ihr EDS-Inhalt, veröffentlicht | Eine Seite mit dem -Block. Seine URL ist die **[!UICONTROL Widget-URL]** der Aktion. |
+
+Wenn die Eingabeaufforderung eines Benutzers mit der Aktion übereinstimmt, ruft die LLM-Plattform den Handler auf. Anschließend lädt er die Widget-Seite und übergibt das Handler-Ergebnis an den Block. Für eine Aktion, die nur Text enthält, sind nur die Metadaten und der Handler erforderlich.
+
+## Erstellen der Aktion mit einem KI-Kodierungs-Assistenten {#build-with-ai}
+
+Jedes Handler-Repository enthält eine Agentenqualifikation, `llm-apps-action-author`, in `.claude/skills/`. Eine Agentenkompetenz ist ein Satz von Anweisungen und Skripten, die ein KI-Kodierungs-Assistent für eine übereinstimmende Aufgabe lädt. Angesichts der Code-Kennung und der Eingabeparameter der Aktion weist die Kenntnis den Assistenten an:
+
+- Schreiben Sie den Handler, seine Tests und eine Beispieleingabe.
+- Schreiben Sie den EDS-Widget-Block so, dass er genau die Daten liest, die der Handler zurückgibt.
+- Führen Sie die Prüfungen durch: Tests, Flusen und eine Vertragsprüfung zwischen dem Handler und dem Block.
+- Teilen Sie Ihnen die verbleibenden Schritte in [!DNL LLM Apps] und Ihren EDS-Inhalten mit, wobei die URLs ausgefüllt sind.
+
+So erstellen Sie eine Aktion mit einem Assistenten:
+
+1. Erstellen Sie die Aktion in [!DNL LLM Apps] wie in [Erstellen der Aktionsmetadaten](#create-the-action-metadata) beschrieben. Beachten Sie die **[!UICONTROL Code-Kennung]** und die Eingabeparameter. Wenn Sie sich nicht sicher sind, wie die Aktion beschrieben werden soll, bitten Sie den Assistenten um Hilfe bei der Beschreibung, bevor Sie die Aktion speichern.
+1. Klonen Sie das Handler-Repository und das EDS-Repository im selben übergeordneten Ordner:
+
+   ```text
+   my-app/        ← handler repository
+   my-app-eds/    ← EDS repository
+   ```
+
+   Die Qualifikation findet ein EDS-Repository mit dem Namen wie das Handler-Repository mit dem Suffix `-eds` . Andernfalls geben Sie in Ihrer Eingabeaufforderung den EDS-Repository-Pfad an.
+
+1. Öffnen Sie das Handler-Repository in Ihrem KI-Kodierungs-Assistenten. Wenn der Assistent Kenntnisse nicht automatisch aus `.claude/skills/` lädt, starten Sie Ihre Eingabeaufforderung mit &quot;`.claude/skills/llm-apps-action-author/SKILL.md` lesen und befolgen“.
+1. Geben Sie eine Eingabeaufforderung ein, die den Code-Bezeichner, die Eingabeparameter, ein Widget für die Aktion und den Zweck benennt. Siehe Beispiele unten.
+1. Überprüfen Sie die Änderungen und die Zusammenfassung. Führen Sie dann die Schritte aus, die der Assistent auflistet: Pushen Sie beide Repositorys, [veröffentlichen Sie die Widget-Seite](#publish-the-widget-page) legen Sie die Widget-URLs fest und [bereitstellen und testen](#deploy-and-test).
+
+### Beispiel-Eingabeaufforderungen
+
+Aktion mit einem Widget, das eine API aufruft:
+
+```text
+I created the action search-products in LLM Apps. Its parameters are category
+(string, optional) and query (string, optional). Implement the handler: call the
+product API whose origin is in the PRODUCT_API_ORIGIN app variable and return the
+matching products. Create its EDS widget block in ../my-app-eds that shows the
+products as cards.
+```
+
+Platzhalteraktion, um zunächst den End-to-End-Fluss auszuprobieren:
+
+```text
+I created the action savings-calculator with no parameters. Write a placeholder
+handler and a static EDS widget block for it.
+```
+
+Aktion „Nur Text“:
+
+```text
+Implement the text-only action order-status. It takes order_id (string, required)
+and returns the order status as text. It has no widget.
+```
+
+Aktion, die noch nicht vorhanden ist:
+
+```text
+I want an action that compares two products side by side. Walk me through creating
+it in LLM Apps, help me write its description, then implement it.
+```
+
+Änderung an einer vorhandenen Aktion:
+
+```text
+I added the parameter max_results (integer, optional) to search-products in
+LLM Apps. Update the handler, tests, and widget block.
+```
+
+>[!IMPORTANT]
+>
+>Überprüfen Sie den generierten Code vor dem Zusammenführen, wie Sie auch jeden anderen Beitrag überprüfen würden. Der Assistent erstellt einen funktionierenden, getesteten Ausgangspunkt. Für das Produktionsverhalten, wie die Fehlerbehandlung für Ihre API und das endgültige Widget-Design, sind Sie verantwortlich.
+
+Im Rest dieses Handbuchs werden die einzelnen Schritte im Detail erläutert. Verwenden Sie ihn, um die Arbeit des Assistenten zu überprüfen oder die Aktion von Hand zu erstellen.
 
 ## Planen der Aktion
 
@@ -60,7 +141,7 @@ Widget: product cards
 
 Verwandte, aber unterschiedliche Aufgaben getrennt halten. Verwenden Sie separate Aktionen für die Produktsuche und den Produktkauf, da die Aufgaben unterschiedliche Eingaben, Risiken und Bestätigungsanforderungen aufweisen.
 
-## Erstellen der Aktionsmetadaten
+## Erstellen der Aktionsmetadaten {#create-the-action-metadata}
 
 Öffnen Sie die App und wählen Sie **[!UICONTROL Aktionen]** und dann **[!UICONTROL Aktion erstellen]** aus.
 
@@ -190,7 +271,7 @@ Fügen **[!UICONTROL unter „CSP-]**&quot; nur die Ursprünge hinzu, die das Wi
 
 ![Neue Aktion erstellen - CSP-Konfiguration mit Ressourcen-, Verbindungs-, Frame-, Umleitungs- und Basis-URI-Domain-Listen](/help/assets/guide-create-action/widget-csp.png)
 
-Wenn das EDS-Projekt oder die Widget-Seite noch nicht vorhanden ist, schließen Sie [Eigenes EDS-Projekt &#x200B;](/help/guides/bring-your-own-eds.md)) ab und kehren Sie dann zur Aktion zurück.
+Wenn die Widget-Seite noch nicht vorhanden ist, lassen Sie die Vorlagen-URLs vorerst leer. Schließen Sie sie ab, nachdem Sie [die Widget-Seite veröffentlicht haben](#publish-the-widget-page).
 
 ## Speichern der Aktion
 
@@ -388,21 +469,110 @@ Verwenden Sie MCP Inspector oder `curl`, um:
 3. Überprüfen Sie `content` und `structuredContent`.
 4. Testen Sie ungültige und leere Anfragen.
 
-## Verbinden und Testen des Widgets
+## Erstellen des Widget-Blocks {#build-the-widget-block}
 
-Wenn die Aktion über ein Widget verfügt:
+Überspringen Sie diesen Abschnitt für eine Aktion, die nur Text enthält.
 
-1. Veranlassen Sie das Widget, die `structuredContent` des Handlers zu lesen.
-2. Rendern Sie externe Werte mit sicheren DOM-APIs wie `textContent`.
-3. Fügen Sie den Status „Laden“, „Leer“ und „Fehler“ hinzu.
-4. Zeigen Sie die EDS-Seite lokal in der Vorschau an.
-5. Überprüfen Sie CSP-, CORS- und Widget-URLs.
+Das Widget ist ein Edge Delivery Services-Block im EDS-Repository. Benennen Sie den Blockordner nach der Code-Kennung der Aktion:
 
-Siehe [Eigenes EDS-Projekt &#x200B;](/help/guides/bring-your-own-eds.md).
+```text
+blocks/
+└── search-products/
+    ├── search-products.js
+    └── search-products.css
+```
 
-## Bereitstellen und Testen
+Die Widget-Seite lädt den Block mit diesem Namen, sodass die Namen genau übereinstimmen müssen.
 
-1. Übertragen Sie die Änderungen an Handler und Widget und übertragen Sie sie.
+Der Block exportiert die standardmäßige EDS-`decorate`. In der LLM-Plattform übergibt das Widget-Skript `aem-embed.js` eine -Brücke als zweites Argument, und der -Block liest das Handler-Ergebnis aus `bridge.toolResult`:
+
+```javascript
+// Sample data with the same shape as the handler's structuredContent.
+const PREVIEW_RESULT = {
+  products: [{ id: 'P-100', name: 'Product A', price: '$20' }],
+  total: 1
+};
+
+function render(block, data, isError) {
+  const products = Array.isArray(data?.products) ? data.products : [];
+  if (isError || products.length === 0) {
+    const message = document.createElement('p');
+    message.textContent = isError ? 'Product search is unavailable.' : 'No matching products were found.';
+    block.replaceChildren(message);
+    return;
+  }
+  const list = document.createElement('ul');
+  products.forEach((product) => {
+    const item = document.createElement('li');
+    item.textContent = `${product.name} – ${product.price}`;
+    list.append(item);
+  });
+  block.replaceChildren(list);
+}
+
+export default async function decorate(block, bridge) {
+  const live = bridge?.isConnected && bridge.hostContext?.preview !== true;
+  if (!live) {
+    render(block, PREVIEW_RESULT, false);
+    return;
+  }
+  const result = await bridge.toolResult;
+  render(block, result?.structuredContent, result?.isError);
+  bridge.autoResize(block);
+}
+```
+
+Befolgen Sie die folgenden Regeln:
+
+- Lesen Sie dieselben Eigenschaftsnamen, die der Handler in `structuredContent` zurückgibt. Hier gibt der Handler `products` und `total` zurück.
+- Halten Sie `PREVIEW_RESULT` in der gleichen Form wie das tatsächliche Ergebnis des Handlers. Die Vorschau zeigt es an, wenn keine LLM-Plattform verbunden ist.
+- Überprüfen Sie `bridge?.isConnected`, bevor Sie die Brücke verwenden. Eine direkte EDS-Seitenansicht hat keine verbundene Brücke, und `toolResult` löst sich nie ohne eine auf.
+- Leere und Fehlerstatus anzeigen, kein leeres Widget.
+- Rendern Sie externe Werte mit sicheren DOM-APIs wie `textContent`. Verketten Sie keine externen Daten in HTML.
+- Definieren Sie das CSS des Blocks als Bereich für die Blockklasse, z. B. `.search-products`.
+
+Um eine Vorschau des Bausteins mit den Beispieldaten anzuzeigen, starten Sie den lokalen EDS-Server im EDS-Repository:
+
+```bash
+npx -y @adobe/aem-cli up
+```
+
+Öffnen Sie dann `http://localhost:3000/tools/widget-preview.html?block=search-products`. Generierte EDS-Projekte enthalten diese Vorschauseite, für die keine Inhaltsseite erforderlich ist.
+
+Informationen zur Full-Bridge-API, z. B. Hoststile, Folgenachrichten und den Aufruf einer anderen Aktion, finden Sie unter [Anpassen eines generierten Widgets](/help/guides/widgets.md).
+
+## Veröffentlichen der Widget-Seite {#publish-the-widget-page}
+
+Überspringen Sie diesen Abschnitt für eine Aktion, die nur Text enthält.
+
+1. Übergeben Sie den Block und übertragen Sie ihn in das EDS-Repository. Beim Zusammenführen mit der `main` wird der Block-Code veröffentlicht.
+1. Erstellen Sie in Ihrer EDS-Inhaltsquelle eine Seite für das Widget. Die generierten Aktionen verwenden den `/eds-widgets/<code-identifier>-demo` Pfad, z. B. `/eds-widgets/search-products-demo`.
+1. Fügen Sie der Seite eine Tabelle hinzu. Die einzige Kopfzeilenzelle ist der Blockname, also die Code-Kennung:
+
+   | search-products |
+   |---|
+   |   |
+
+1. Zeigen Sie eine Vorschau an und veröffentlichen Sie die Seite.
+1. Vergewissern Sie sich, dass beim Anhängen von `.plain.html` an die Seiten-URL die Seite zurückgegeben wird und dass sie den `search-products` enthält.
+
+Öffnen Sie dann die Aktion in [!DNL LLM Apps] und wählen Sie &quot;**[!UICONTROL Widget-Details“]**. Geben **[!UICONTROL unter „Vorlagen-]**&quot; Folgendes ein:
+
+```text
+Script URL:
+https://main--<repo>--<owner>.aem.page/scripts/aem-embed.js
+
+Widget URL:
+https://main--<repo>--<owner>.aem.page/eds-widgets/search-products-demo
+```
+
+Verwenden Sie den Ursprung, von dem aus Ihre EDS-Website die Seite bereitstellt. Der EDS-Site-Name kann sich vom GitHub-Repository und den Besitzernamen unterscheiden. Fügen Sie diesen Ursprung zur **[!UICONTROL CSP-Konfiguration“ hinzu]** verbinden Sie und Ressourcen-Domains und fügen Sie alle anderen Ursprünge hinzu, aus denen das Widget geladen wird. Wählen **[!UICONTROL Änderungen speichern]**.
+
+Die gespeicherten Widget-Einstellungen werden bei der nächsten Bereitstellung wirksam.
+
+## Bereitstellen und Testen {#deploy-and-test}
+
+1. Übergeben Sie die Handler-Änderungen und übertragen Sie sie. Bestätigen Sie bei einer Widget-Aktion, dass der Block zusammengeführt und die Widget-Seite veröffentlicht wurde.
 2. [Bereitstellen der App](/help/guides/deploy-your-app.md) für das Staging.
 3. Testen Sie die App in [ChatGPT](/help/guides/test-in-chatgpt.md) oder [Claude](/help/guides/test-in-claude.md).
 4. Überprüfen Sie die Aktionsauswahl mit Eingabeaufforderungen, die mit der Aktion übereinstimmen, und mit nicht verwandten Eingabeaufforderungen, die nicht dazu aufrufen.

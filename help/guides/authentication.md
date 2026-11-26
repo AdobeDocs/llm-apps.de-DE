@@ -1,9 +1,9 @@
 ---
 title: Endbenutzer bei Ihrem eigenen Identitätsanbieter authentifizieren
 description: Aktivieren Sie die Endbenutzerauthentifizierung für Ihre Adobe-LLM-App, damit eine unterstützte LLM-Plattform den Benutzer bei Ihrem Identitätsanbieter anmeldet, bevor geschützte Aktionen aufgerufen werden.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '2150'
+source-wordcount: '2151'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,7 @@ Aktivieren Sie die Authentifizierung, wenn eine Aktion wissen muss, welcher Endb
 
 **In diesem Handbuch:** Erfahren Sie, wie Sie Ihren Identitätsanbieter verbinden und auswählen, welche Aktionen eine Anmeldung erfordern. Verwenden Sie die verifizierte Identität in Ihren Handlern, stellen Sie die App bereit und testen Sie die Anmeldung und geschützte Aktionen.
 
-Die Einrichtung der Authentifizierung ist eine erweiterte Aufgabe. Schließen Sie [Infrastruktur-Setup](/help/guides/create-app.md), [Aktionen erstellen](/help/guides/creating-actions.md) ab und [stellen Sie Ihr Programm bereit](/help/guides/deploy-your-app.md).
+Die Einrichtung der Authentifizierung ist eine erweiterte Aufgabe. Führen Sie [&#x200B; zuerst die Schritte &#x200B;](/help/guides/create-app.md)Erstellen der App[&#x200B; Erstellen von Aktionen](/help/guides/creating-actions.md) und [Bereitstellen der App](/help/guides/deploy-your-app.md) aus.
 
 ## Funktionsweise
 

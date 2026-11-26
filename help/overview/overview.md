@@ -1,9 +1,9 @@
 ---
 title: Übersicht über Adobe LLM-Apps
 description: Erfahren Sie, was Adobe LLM-Apps sind, wie sie funktionieren und wie Sie mit der Erstellung Ihrer App beginnen.
-source-git-commit: 5a0959012e11cc46850cb5efd6e48e5258e54b0f
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '604'
+source-wordcount: '631'
 ht-degree: 1%
 ---
 
@@ -47,7 +47,7 @@ Die Server-seitige Funktion, die ausgeführt wird, wenn die LLM-Plattform eine A
 
 ### Widget {#widgets-eds}
 
-Die visuelle Antwort, die mit der Antwort des LLM angezeigt wird, z. B. eine Karte, ein Karussell oder eine Tabelle. Generierte Widgets sind Blöcke in einem [!DNL Edge Delivery Services]-Repository (EDS). Mit [!DNL LLM Apps] verwalteten Infrastruktur bereitet Adobe das Repository für Sie vor und hostet es. Alternativ können Sie Ihr eigenes Repository verbinden.
+Die visuelle Antwort, die mit der Antwort des LLM angezeigt wird, z. B. eine Karte, ein Karussell oder eine Tabelle. Generierte Widgets sind Blöcke in einem [!DNL Edge Delivery Services]-Repository (EDS). In einer Playground-App bereitet Adobe das Repository für Sie vor und hostet es. Alternativ können Sie Ihr eigenes Repository verbinden.
 
 ### MCP-Server
 
@@ -71,10 +71,10 @@ Technische Details dazu, was erstellt werden soll und wie die Komponenten zusamm
 
 ## Erste Schritte {#choose-your-journey}
 
-Das Erstellen einer App und das Erstellen ihrer Aktionen sind separate Schritte:
+Erstellen Sie Ihre App in drei Schritten:
 
-1. [Richten Sie die Infrastruktur &#x200B;](/help/guides/create-app.md). Verwenden Sie [!DNL LLM Apps] verwaltete Infrastruktur für eine schnelle Einrichtung oder verwenden Sie Ihre eigenen Repositorys, die zu [!DNL Cloud Manager] hinzugefügt wurden.
-2. [Erstellen Sie Ihre Aktionen](/help/guides/creating-actions.md). Lassen Sie die Plattform Ihre Website analysieren und Aktionen generieren oder erstellen Sie sie selbst.
+1. [Erstellen Sie Ihre App](/help/guides/create-app.md). Wählen Sie **[!UICONTROL Im Playground versuchen]**, um eine einsatzbereite App von Ihrer Website zu erstellen, oder **[!UICONTROL LLM-App erstellen]**, um Ihre eigenen Repositorys zu verwenden, die [!DNL Cloud Manager] hinzugefügt wurden.
+2. [Erstellen Sie Ihre Aktionen](/help/guides/creating-actions.md). Eine Playground-App generiert, prüft und stellt ihre Aktionen automatisch im Staging bereit. Für eine App mit eigenen Repositorys sollten Sie die Plattform Ihre Website analysieren und Aktionen generieren lassen oder sie selbst erstellen.
 3. [Bereitstellen und Testen der App](/help/guides/deploy-your-app.md). Überprüfen Sie die generierte Arbeit, stellen Sie sie in einer unterstützten LLM-Plattform bereit und testen Sie sie.
 
 Die automatische Generierung bietet einen Ausgangspunkt mit dem Beispielverhalten. Bevor Sie die App für Kunden verfügbar machen, [&#x200B; Sie Ihre Handler mit Ihren Systemen &#x200B;](/help/guides/customize-handler.md) und [&#x200B; Sie die Widgets &#x200B;](/help/guides/widgets.md).

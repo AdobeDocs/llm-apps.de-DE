@@ -1,7 +1,7 @@
 ---
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '717'
+source-wordcount: '805'
 ht-degree: 0%
 ---
 # Inhaltsmodell und Terminologie
@@ -61,9 +61,10 @@ Beginnt mit einem beobachtbaren Symptom.
 
 - **Adobe LLM Apps** - Vollständiger Produktname bei der ersten Erwähnung.
 - **LLM App** - eine vom Produkt verwaltete App.
-- **LLM Apps Managed Infrastructure** - Infrastruktur, die von Adobe erstellt und verwaltet wird. Wählen Sie **Let us handle** im Assistenten zum Erstellen einer App aus. Beschreiben Sie diese Option nicht als Nur-Testversion und stellen Sie keine unbestätigten Behauptungen über die Produktionseignung auf.
-- **Ich richte es selbst ein** - Assistentenoption zum Verbinden Ihrer eigenen Repositorys, keine Anforderung, Aktionen manuell zu schreiben. Der Standardpfad beginnt mit zwei leeren Repositorys, die von der Plattform initialisiert werden. Kompatible vorhandene Projekte sind optional.
-- **Aktionen automatisch erstellen** - Empfohlene Auswahl zur Aktionserstellung auf der App-Seite nach der Einrichtung der Infrastruktur.
+- **Playground** - die von Adobe gehostete Option: **In Playground versuchen** auf der Begrüßungsseite oder **Playground-App erstellen** im App-Menü. Adobe erstellt und hostet die GitHub-Repositorys, generiert Aktionen auf der Website, prüft sie und stellt sie im Staging bereit. Zuvor „LLM Apps Managed Infrastructure“ (**Lassen Sie uns damit umgehen**); verwenden Sie nicht die alten Begriffe. Verwenden Sie die eigene Beschreibung der Benutzeroberfläche (Sandbox-Umgebung; Migration noch nicht verfügbar) und stellen Sie keine anderen Ansprüche auf Produktionsberechtigung.
+- **LLM-App erstellen** - Begrüßungsseiteneintrag für eine App mit Ihren eigenen Repositorys, die zu Cloud Manager hinzugefügt wurden (Assistent: Einrichtung der Aktionsinfrastruktur → Einrichtung der Widget-Infrastruktur → App-Details). Es ist nicht erforderlich, Aktionen manuell zu schreiben. Der Standardpfad beginnt mit zwei leeren Repositorys, die von der Plattform initialisiert werden. Kompatible vorhandene Projekte sind optional.
+- **Repository-Zugriff** — Einstellungen > Allgemeiner Abschnitt, in den Playground-Apps GitHub-Mitarbeiter einladen (Kann bearbeiten/Kann anzeigen, bis zu 10).
+- **Aktionen automatisch erstellen** - Empfohlene Auswahl zur Aktionserstellung auf der App-Seite einer App mit eigenen Repositorys.
 - **Build my actions** - Schaltfläche, die die Erstellung von Web-basierten Aktionen startet.
 - **Action** - Funktion, die der LLM-Plattform bereitgestellt wird.
 - **Aktionsmetadaten** - Name, Beschreibung, Schema, Anmerkungen, Sichtbarkeit und Widget-Konfiguration, die von LLM-Apps gespeichert werden.
@@ -85,8 +86,8 @@ Das Produkt ist plattformunabhängig: Der MCP-Server funktioniert mit jeder unte
 ## Empfohlene Lesersequenz
 
 1. Überblick.
-2. Erstellen Sie eine App mit einer von LLM Apps verwalteten Infrastruktur oder Ihren eigenen Repositorys.
-3. Starten Sie die Erstellung einer Website-basierten Aktion über die App-Seite und überprüfen Sie die generierten Aktionen.
+2. Erstellen einer App: eine Playground-App (Aktionen, die automatisch generiert und für die Staging-Umgebung bereitgestellt werden) oder eine App mit eigenen Repositorys.
+3. Starten Sie für eine App mit Ihren eigenen Repositorys die Website-basierte Aktionserstellung von der App-Seite aus. Überprüfen Sie die generierten Aktionen.
 4. Staging- und Testbereitstellung in einer unterstützten LLM-Plattform.
 5. Generierte Handler und Widgets anpassen.
 6. Stellen Sie die angepasste App für die Produktion bereit.

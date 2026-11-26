@@ -1,9 +1,9 @@
 ---
 title: Anpassen eines generierten EDS-Widgets
 description: Das automatisch von Adobe LLM-Apps erstellte Edge Delivery Services-Widget verstehen und anpassen.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1163'
+source-wordcount: '1165'
 ht-degree: 0%
 ---
 
@@ -25,7 +25,7 @@ Testen Sie zunächst das generierte Widget. Passen Sie dann den Datenvertrag, di
 
 ## Erstelltes Widget suchen
 
-Öffnen Sie das beim Einrichten der [&#x200B; angeschlossene EDS-Repository](/help/guides/create-app.md). Wenn Sie [!DNL LLM Apps] verwaltete Infrastruktur verwenden, fordern Sie den Code-Zugriff an, bevor Sie fortfahren. Jedes erzeugte Widget ist ein EDS-Block:
+Öffnen Sie das verbundene EDS-Repository, wenn Sie [die App erstellt haben](/help/guides/create-app.md). Für eine Playground-App [laden Sie sich zuerst als &#x200B;](/help/guides/create-app.md#playground-repository-access) ein. Jedes erzeugte Widget ist ein EDS-Block:
 
 ```text
 blocks/

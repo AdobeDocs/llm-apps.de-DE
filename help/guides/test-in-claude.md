@@ -1,9 +1,9 @@
 ---
 title: Testen der LLM-App als Claude-Connector
 description: Erstellen Sie einen Claude-Connector aus Ihrer Adobe LLM Apps MCP-Server-URL und testen Sie ihn in einer Konversation.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
 workflow-type: tm+mt
-source-wordcount: '690'
+source-wordcount: '754'
 ht-degree: 0%
 ---
 
@@ -21,7 +21,9 @@ Bei einer App mit öffentlichen und geschützten Aktionen unterstützt [!DNL Cla
 
 ## Plananforderungen
 
-Benutzerdefinierte Connectoren mit Remote-MCP sind kostenlos für die Pläne Pro, Max, Team und Enterprise verfügbar. Freie Konten unterstützen einen benutzerdefinierten Connector. In Team und Enterprise fügt ein autorisierter Eigentümer den Connector für die Organisationsmitglieder hinzu, bevor diese eine Verbindung herstellen. Benutzerdefinierte Unternehmensrollen können diese Berechtigung ebenfalls erteilen.
+Benutzerdefinierte Connectoren mit Remote-MCP sind für kostenlose, Pro-, Max-, Ultra-, Team- und Enterprise-Pläne verfügbar. Freie Konten unterstützen einen benutzerdefinierten Connector. In Team und Enterprise fügt ein autorisierter Eigentümer den Connector für die Organisationsmitglieder hinzu, bevor diese eine Verbindung herstellen. Benutzerdefinierte Unternehmensrollen können diese Berechtigung ebenfalls erteilen.
+
+**Globale Einstiegspunkte** erfordern **Pro, Max, Ultra, Team oder Enterprise** mit dem [neuen Claude-Erlebnis](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude); nicht kostenlos verfügbar.
 
 Planungs[&#x200B; und Organisationssteuerelemente finden Sie in &#x200B;](https://claude.com/docs/connectors/custom/add-unlisted)Claude&#39;s aktuellen benutzerdefinierten Connector-Anweisungen . Der Remote-MCP-Endpunkt muss von der Claude-Infrastruktur aus erreichbar sein, nicht nur über Ihren lokalen Browser.
 
@@ -71,6 +73,8 @@ Lassen Sie Genehmigungsaufforderungen für Aktionen aktiviert, die Daten ändern
 - Widget-Steuerelemente funktionieren erwartungsgemäß.
 
 Für gemischte Authentifizierung rufen Sie zunächst eine öffentliche Aktion auf, ohne sich anzumelden. Rufen Sie dann eine geschützte Aktion auf, schließen Sie die Anmeldeaufforderung ab und bestätigen Sie, dass dieselbe Anfrage anschließend erfolgreich ist. Testen Sie auch fehlende Berechtigungen und ungültige Eingaben.
+
+Wenn Sie einen Einstiegspunkt **Global** in **[!UICONTROL ChatGPT Extensions]** konfiguriert haben, testen Sie auch das direkte Öffnen aus **[!UICONTROL Artefakte]** nach dem Verbinden der App. Claude erkennt dieselben `openai/`-Metadaten nur für globale Einstiegspunkte. Siehe [Konfiguration und Tests von Einstiegspunkten](/help/guides/chatgpt-extensions.md#test-global-thread).
 
 Stellen Sie nach dem Ändern der App die betroffenen Tests erneut bereit und wiederholen Sie sie. Wenn Sie die gespeicherten Authentifizierungseinstellungen eines Connectors ändern müssen, müssen [!DNL Claude] möglicherweise den Connector entfernen und erneut hinzufügen.
 

@@ -1,7 +1,7 @@
 ---
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '2314'
+source-wordcount: '2435'
 ht-degree: 1%
 ---
 # Screenshot-Manifest
@@ -15,7 +15,7 @@ Rohaufnahmen bleiben in `docs-captures/<run-id>/`. Nur visuell überprüft verö
 bereinigte PNGs unter `help/assets/`. Die Dateinamen unten beibehalten, wenn
 Bilder werden aktualisiert.
 
-## Einrichten der Infrastruktur
+## Erstellen der App
 
 Artikel: `/help/guides/create-app.md`
 
@@ -23,15 +23,24 @@ Ausgabeverzeichnis: `help/assets/guide-infrastructure/`
 
 | Dateiname | Status und nützlicher Kontext | Vorgeschlagener Alternativtext |
 |---|---|---|
-| `setup-choice.png` | Erste Schritte mit **Let us handle it** und **Use my Cloud Manager setup**, Callout auf der Option des eigenen Repositorys | Erstellen Ihrer LLM-App - Erste Schritte mit Lassen Sie uns die Aufgabe lösen und mein Cloud Manager-Setup verwenden |
-| `action-repository.png` | Cloud Manager-Programm und -Repository ausgewählt, **Repository validiert** | Einrichtung der Aktionsinfrastruktur - Cloud Manager-Programm und -Repository ausgewählt |
-| `widget-source.png` | Widget-Quelle mit **Widget-Repository manuell auswählen** (Cloud Manager EDS als „In Kürze verfügbar“ markiert) | Einrichtung der Widget-Infrastruktur - Widget-Quelle |
+| `create-options.png` | Kopfzeile der Begrüßungsseite mit **LLM-App erstellen** und **In Playground versuchen** und deren Untertitel; Begrüßung maskiert; Hinweisen auf beiden Schaltflächen | Startseite - LLM-App erstellen und im Playground ausprobieren |
+| `playground-app-details.png` | Playground **App-Details** Dialog: Spielfeldname, öffentliche Website, **Wir haben Ihre Website erreicht.**, kein Programm ausgewählt; CALLOUT auf Website URL und Website überprüfen. Nachher verwerfen | Erstellen der LLM-App - Playground-App-Details mit einer überprüften Website-URL |
+| `playground-home.png` | Playground-App-Seite nach der Einrichtung: Ihr Pfad zum Launch, die Testumgebung, generierte Aktionskarten, Bereitstellen. maskierte URL der Testumgebung; Hinweisen zum Kopieren der URL, Verwalten von Aktionen, Bereitstellen | Playground-App-Seite - Link testen, generierte Aktionen und bereitstellen |
+| `playground-repository-access.png` | Einstellungen > Allgemein: Repository-Namen (maskiert) und Repository-Zugriff mit umrandeter Einladungszeile; keine Einladung gesendet | Programmeinstellungen - Repository-Zugriff |
+| `action-repository.png` | Cloud Manager-Programm und -Repository ausgewählt, **Repository validiert** (Assistenten-Kopfzeile abgeschnitten) | Einrichtung der Aktionsinfrastruktur - Cloud Manager-Programm und -Repository ausgewählt |
+| `widget-source.png` | Widget-Quelle mit **Widget-Repository manuell auswählen** (Cloud Manager EDS als „In Kürze verfügbar“ markiert; Assistenten-Kopfzeile abgeschnitten) | Einrichtung der Widget-Infrastruktur - Widget-Quelle |
 | `widget-repository.png` | Nicht-GitHub-Widget-Repository validiert, **Edge Delivery Services-Site** Hinweis | Einrichtung der Widget-Infrastruktur - Widget-Repository validiert und mit seiner verknüpften EDS-Site verknüpft |
-| `app-details.png` | App-Name, aus dem Repository stammender AEM-Programmsatz, Datenregion „Application Insights“ | App-Details - Name, AEM-Programm und Datenregion „Application Insights“ |
 | `settings-repositories.png` | Einstellungen > Repository mit sowohl Cloud Manager-Repository-Karten als auch der verknüpften Site | Anwendungseinstellungen - Abschnitt „Repository“ |
-| `provisioning.png` | Verwaltetes Setup genehmigter LLM-Apps wird ausgeführt | App-Einrichtung - Adobe bereitet die Infrastruktur vor |
 
-Letzte Erfassung (alle außer `provisioning.png` und `da-write-permissions.png`): 13.11.2026, Staging
+Letzte Erfassung von `create-options.png`, `playground-app-details.png`, `playground-home.png` und
+`playground-repository-access.png`: 26.11.2026, lokale Benutzeroberfläche (`main` cd2e7ba) innerhalb der einheitlichen Staging-Umgebung
+Shell (`experience-stage.adobe.com`), Frescopa Playground Fixture App. Noch nicht in Produktion verifiziert.
+Nicht erfasst: die Playground-Setup-Fortschrittseite (erfordert das Erstellen einer App) und das eigene Repository
+**Schritt „App** Details“ (erfordert Repository-Validierung).
+
+Frühere Aufzeichnungen, bei denen die alte vierstufige Assistenten-Kopfzeile aus `action-repository.png` und abgeschnitten wurde
+`widget-source.png` vom 26.11.2026:
+13.11.2026, Etappe
 (`experience-stage.adobe.com/llm-apps`), GitLab-Aktion und Widget-Repositorys mit Bring Your
 Eigenes Git. Die Werte für Programm, Repository, Site und Herkunft werden maskiert. Rote Konturen sind Hinweisen.
 Nicht erfasst: der GitHub-Widget-Pfad (AEM Code Sync installieren, AEM-Setup validieren). Noch nicht
