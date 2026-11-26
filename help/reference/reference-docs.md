@@ -1,9 +1,9 @@
 ---
 title: Aktions- und Widget-Felder
 description: Felddefinitionen für Aktionsmetadaten, Parameter, Widgets, CSP und Berechtigungen in Adobe LLM-Apps.
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
 workflow-type: tm+mt
-source-wordcount: '1173'
+source-wordcount: '1197'
 ht-degree: 3%
 ---
 
@@ -125,7 +125,7 @@ Die Content Security Policy steuert, an welche externen Domains der Widget-IFram
 
 ## ChatGPT-Erweiterungsfelder {#chatgpt-extension-fields}
 
-Diese optionalen Einstellungen sind nur für ChatGPT; sie konfigurieren weder Claude noch andere LLM-Plattformen. Die Verfügbarkeit variiert je nach ChatGPT-Client. Anforderungen und Schritte finden Sie unter [Konfigurieren von ChatGPT-Erweiterungen](/help/guides/chatgpt-extensions.md).
+Diese optionalen Einstellungen verwenden Metadaten der OpenAI-Erweiterung. Globale Einstiegspunkte funktionieren auch in [!DNL Claude] mit denselben `openai/` Metadaten und derselben Konfiguration. Diese Kompatibilität erstreckt sich nicht auf die anderen Einstellungen in diesem Abschnitt. Die Verfügbarkeit variiert je nach Host und Client. Anforderungen und Schritte finden Sie unter [Konfigurieren von ChatGPT-Erweiterungen](/help/guides/chatgpt-extensions.md).
 
 ### Einstiegspunkte und Aktionssymbole
 
@@ -133,7 +133,7 @@ Einstiegspunkte erfordern ein Widget. Wählen Sie eine beliebige Kombination aus
 
 | Feld | Beschreibung |
 |---|---|
-| **Wo Benutzer diese App öffnen können** | Kontrollkästchen für Global (Vollbild aus der Navigation), Thread (eine konversationsseitige Inhaltsregisterkarte) und Datei (ein benutzerdefinierter Viewer für übereinstimmende Dateierweiterungen). Es können mehrere Typen ausgewählt werden |
+| **Wo Benutzer diese App öffnen können** | Kontrollkästchen für Global (direktes Öffnen über die ChatGPT-Navigation oder Claude-Artefakte), Thread (eine Registerkarte für konversationsseitige Inhalte von ChatGPT) und File (ein benutzerdefinierter Viewer für übereinstimmende Dateierweiterungen in ChatGPT). Es können mehrere Typen ausgewählt werden |
 | **Symbol URL** | Optionales Aktionssymbol, das von den jeweiligen Einstiegspunkten gemeinsam genutzt wird. Akzeptiert eine HTTP(S)-URL oder einen Daten-URI; bevorzugen Sie eine öffentliche HTTPS-Bild-URL. Das Ändern oder Löschen der URL ersetzt alle gespeicherten Symbolvarianten |
 | **Dateierweiterungen** | Mindestens eine Erweiterung, z. B. `.csv`, für einen Dateieinstiegspunkt. Der Editor fügt einen führenden Punkt hinzu, wenn er ausgelassen wird |
 
