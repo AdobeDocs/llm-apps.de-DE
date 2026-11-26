@@ -1,9 +1,9 @@
 ---
 title: Erstellen der App
 description: Erstellen Sie eine Adobe-LLM-App im Playground auf Ihrer Website oder mit Ihren eigenen Repositorys, die zu Cloud Manager hinzugefügt wurden.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: cb0a377f77718998dbadf839cbc8337fc81f6f75
 workflow-type: tm+mt
-source-wordcount: '2462'
+source-wordcount: '2451'
 ht-degree: 1%
 ---
 
@@ -29,7 +29,6 @@ Eine LLM-App benötigt zwei Repositorys: eines für die Aktions-Handler und eine
 | Sie geben | Einen App-Namen, Ihre Website-URL, ein AEM-Programm und eine Datenregion. | Zwei zu [!DNL Cloud Manager] hinzugefügte Repositorys, ein App-Name und eine Datenregion. |
 | Repositorys | Adobe erstellt sie und hostet sie auf [!DNL GitHub]. Sie können Mitarbeiter einladen, in ihnen zu arbeiten. | Ihre Repositorys auf [!DNL GitHub], [!DNL GitHub Enterprise], [!DNL GitLab], [!DNL Bitbucket] oder [!DNL Azure DevOps]. |
 | Aktionen | Adobe analysiert Ihre Website, generiert die Aktionen, prüft sie und stellt die App automatisch (normalerweise in 30-40 Minuten) für die Staging-Umgebung bereit. | Sie starten die Aktionserstellung über die App-Seite oder erstellen selbst Aktionen und überprüfen diese und stellen sie bereit. |
-| Nächster Schritt | [Testen Sie die App](#use-the-playground) mit dem Test-Link. | [Aktionen erstellen](/help/guides/creating-actions.md). |
 
 Die Benutzeroberfläche beschreibt den Playground als Sandbox-Umgebung: Ihre Produktions-Website, Programme und vorhandenen Konfigurationen werden nicht geändert. Das Verschieben einer Playground-App in Ihre eigenen Repositorys ist noch nicht verfügbar. Siehe [Verschieben in eigene Repositorys](#move-to-your-own-repositories).
 
@@ -62,7 +61,7 @@ Während des Setups wird die Plattform:
 1. Erzeugt Aktionen: Metadaten, Handler mit Tests und Widgets.
 1. Überprüft die generierten Aktionen und stellt die App im Staging bereit.
 
-Wenn das Setup fehlschlägt, lesen Sie die Meldung unter **[!UICONTROL Setup wurde nicht abgeschlossen]** und wählen Sie **[!UICONTROL Wiederholen]** aus. Wenn die Seite den Fortschritt nicht überprüfen kann, wird die Einrichtung im Hintergrund fortgesetzt. Wählen Sie **[!UICONTROL Erneut überprüfen]**. Wenn auf der Seite **[!UICONTROL Ihre App wurde nicht im Staging bereitgestellt]** wird, [&#x200B; Sie die Aktionen &#x200B;](/help/guides/creating-actions.md#review-generated-actions) und [stellen Sie die App bereit](/help/guides/deploy-your-app.md).
+Wenn das Setup fehlschlägt, lesen Sie die Meldung unter **[!UICONTROL Setup wurde nicht abgeschlossen]** und wählen Sie **[!UICONTROL Wiederholen]** aus. Wenn die Seite den Fortschritt nicht überprüfen kann, wird die Einrichtung im Hintergrund fortgesetzt. Wählen Sie **[!UICONTROL Erneut überprüfen]**. Wenn auf der Seite **[!UICONTROL Ihre App wurde nicht im Staging bereitgestellt]** wird, [ Sie die Aktionen ](/help/guides/creating-actions.md#review-generated-actions) und [stellen Sie die App bereit](/help/guides/deploy-your-app.md).
 
 >[!IMPORTANT]
 >
@@ -76,7 +75,7 @@ Nach Abschluss des Setups zeigt die App-Seite **Ihr Startpfad** und **Wie man de
 
 1. **Testen Sie Ihre App und teilen Sie den Link mit Ihren Teamkollegen.** Wählen Sie **[!UICONTROL URL kopieren]**, um den Link **[!UICONTROL Testumgebung]**, die Staging-MCP-Server-URL der App, zu kopieren. Testen Sie damit die App in [ChatGPT](/help/guides/test-in-chatgpt.md) oder [Claude](/help/guides/test-in-claude.md) und teilen Sie sie mit Ihrem Team. Wählen Sie **[!UICONTROL Testanleitung]** siehe Richtlinien) aus.
 1. **Überprüfen Sie die Aktionen und Widgets, die wir für Sie erstellt haben.** Jede Karte zeigt eine Aktion und eine Vorschau ihres Widgets an. Wählen Sie **[!UICONTROL Aktionen verwalten]** aus, um die Aktionen zu öffnen, zu bearbeiten oder neue hinzuzufügen. Siehe [Überprüfen der generierten Aktionen](/help/guides/creating-actions.md#review-generated-actions).
-1. **Passen Sie Ihre App an und stellen Sie Ihre Änderungen bereit.** Ändern Sie die Geschäftslogik im Handler-Repository oder in der Benutzeroberfläche im Widget-Repository und wählen Sie dann **[!UICONTROL Bereitstellen]** aus. Wählen Sie **[!UICONTROL Anpassungshandbuch]** aus, um Hilfe zu erhalten. Siehe [Anpassen eines generierten Handlers](/help/guides/customize-handler.md) und &quot;[&#x200B; eines generierten Widgets](/help/guides/widgets.md).
+1. **Passen Sie Ihre App an und stellen Sie Ihre Änderungen bereit.** Ändern Sie die Geschäftslogik im Handler-Repository oder in der Benutzeroberfläche im Widget-Repository und wählen Sie dann **[!UICONTROL Bereitstellen]** aus. Wählen Sie **[!UICONTROL Anpassungshandbuch]** aus, um Hilfe zu erhalten. Siehe [Anpassen eines generierten Handlers](/help/guides/customize-handler.md) und &quot;[ eines generierten Widgets](/help/guides/widgets.md).
 
 ### Arbeiten in den Playground-Repositorys {#playground-repository-access}
 
@@ -92,7 +91,7 @@ Jede Einladung ermöglicht den Zugriff auf beide Repositorys. Eine App kann bis 
 
 ### In eigene Repositorys verschieben {#move-to-your-own-repositories}
 
-**Ihr Startpfad** wird fortgesetzt mit **Migrieren**, **An Plattformen übermitteln** und **Live schalten**. Das Migrieren einer Playground-App in Ihre eigenen Repositorys ist noch nicht verfügbar. Um in Repositorys zu wechseln, deren Inhaber Sie jetzt sind[&#x200B; erstellen Sie eine App mit Ihren eigenen &#x200B;](#your-own-repositories). Die Plattform generiert weiterhin Aktionen von Ihrer Website aus. Sie können auch den AEM-Support kontaktieren , wenn Sie Hilfe beim Verschieben der App benötigen.
+**Ihr Startpfad** wird fortgesetzt mit **Migrieren**, **An Plattformen übermitteln** und **Live schalten**. Das Migrieren einer Playground-App in Ihre eigenen Repositorys ist noch nicht verfügbar. Um in Repositorys zu wechseln, deren Inhaber Sie jetzt sind[ erstellen Sie eine App mit Ihren eigenen ](#your-own-repositories). Die Plattform generiert weiterhin Aktionen von Ihrer Website aus. Sie können auch den AEM-Support kontaktieren , wenn Sie Hilfe beim Verschieben der App benötigen.
 
 ## Erstellen einer App mit eigenen Repositorys {#your-own-repositories}
 
@@ -106,7 +105,7 @@ Wählen Sie auf der Startseite die Option **[!UICONTROL LLM-App erstellen]** aus
 
 - Zugriff auf das [!DNL Cloud Manager] Programm, zu dem die App gehören wird.
 - Zwei Repositorys, eines für Aktionshandler und eines für Widgets. Leere Repositorys sind in Ordnung, einschließlich eines Repositorys, das nur die README enthält, die von seinem Git-Host erstellt wurde.
-- Beide Repositorys [zu Cloud Manager hinzugefügt](https://experienceleague.adobe.com/de/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) als private Repositorys, mit validiertem Besitz und dem Status **Bereit**. [!DNL Cloud Manager] müssen in der Lage sein, ihnen zu schreiben. Ein schreibgeschütztes Zugriffstoken reicht nicht aus.
+- Beide Repositorys [zu Cloud Manager hinzugefügt](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) als private Repositorys, mit validiertem Besitz und dem Status **Bereit**. [!DNL Cloud Manager] müssen in der Lage sein, ihnen zu schreiben. Ein schreibgeschütztes Zugriffstoken reicht nicht aus.
 
 Es werden nur Repositorys aufgelistet, die Sie selbst hosten. Repositorys, die von Adobe in [!DNL Cloud Manager] gehostet werden, werden nicht unterstützt.
 
@@ -228,7 +227,7 @@ Apps, die zuvor mit der Adobe LLM Apps [!DNL GitHub] App erstellt wurden, funkti
 
 ## Nächste Schritte
 
-- **Playground-App** [testen Sie sie](#use-the-playground) mit dem Test-Link und [passen Sie die Handler &#x200B;](/help/guides/customize-handler.md) [&#x200B; Widgets an](/help/guides/widgets.md).
+- **Playground-App** [testen Sie sie](#use-the-playground) mit dem Test-Link und [passen Sie die Handler ](/help/guides/customize-handler.md) [ Widgets an](/help/guides/widgets.md).
 - **App mit Ihren eigenen Repositorys:** fahren Sie mit [Aktionen erstellen](/help/guides/creating-actions.md) fort, um eine Website zu analysieren oder selbst Aktionen zu erstellen.
 
 Informationen zur Beziehung zwischen Aktionsmetadaten, Handlern, Widgets und dem bereitgestellten MCP-Server finden Sie [Wie eine App verkabelt wird](/help/guides/app-architecture.md).
