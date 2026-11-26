@@ -28,7 +28,7 @@ Beginnen Sie Ihre erste Mobile App mit [Erstellen Sie Ihre Mobile App](/help/gui
 Sie benötigen:
 
 - Eine LLM-App.
-- Zugriff auf die Handler- und EDS-Repositorys der App. Für eine Playground-App [laden Sie sich als Mitarbeiter ](/help/guides/create-app.md#playground-repository-access).
+- Zugriff auf die Handler- und EDS-Repositorys der App. Für eine Playground-App [laden Sie sich als Mitarbeiter &#x200B;](/help/guides/create-app.md#playground-repository-access).
 
 ## Wie eine Aktion zusammenpasst
 
