@@ -25,7 +25,7 @@ Benutzerdefinierte Connectoren mit Remote-MCP sind für kostenlose, Pro-, Max-, 
 
 **Globale Einstiegspunkte** erfordern **Pro, Max, Ultra, Team oder Enterprise** mit dem [neuen Claude-Erlebnis](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude); nicht kostenlos verfügbar.
 
-Planungs[ und Organisationssteuerelemente finden Sie in ](https://claude.com/docs/connectors/custom/add-unlisted)Claude&#39;s aktuellen benutzerdefinierten Connector-Anweisungen . Der Remote-MCP-Endpunkt muss von der Claude-Infrastruktur aus erreichbar sein, nicht nur über Ihren lokalen Browser.
+Planungs[&#x200B; und Organisationssteuerelemente finden Sie in &#x200B;](https://claude.com/docs/connectors/custom/add-unlisted)Claude&#39;s aktuellen benutzerdefinierten Connector-Anweisungen . Der Remote-MCP-Endpunkt muss von der Claude-Infrastruktur aus erreichbar sein, nicht nur über Ihren lokalen Browser.
 
 ## MCP-Server-URL kopieren
 
