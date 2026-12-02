@@ -1,8 +1,8 @@
 ---
 user-guide-title: Handbuch zu LLM Apps
 breadcrumb-title: LLM-Apps
-user-guide-description: Erstellen, Anpassen, Bereitstellen und Testen interaktiver Erlebnisse in unterstützten LLM-Plattformen wie ChatGPT mit Adobe LLM-Apps.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+user-guide-description: Interaktive Erlebnisse mit unterstützten LLM-Plattformen wie ChatGPT mit Adobe LLM-Apps erstellen, anpassen, bereitstellen und testen.
+source-git-commit: b4e08d4085d8e5473f6a594ca8e49f4ec9e2f2a9
 workflow-type: tm+mt
 source-wordcount: '137'
 ht-degree: 5%
