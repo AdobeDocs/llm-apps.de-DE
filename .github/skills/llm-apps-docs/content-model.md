@@ -17,7 +17,7 @@ Bringt einem neuen Anwender eine komplette, erfolgreiche Journey bei.
 - Erklären Sie nur die bei jedem Schritt erforderlichen Konzepte.
 - Beenden Sie mit einem Arbeitsergebnis und löschen Sie die nächsten Schritte.
 
-First-Run-Journey: `help/guides/create-app.md` (Infrastruktureinrichtung), dann `help/guides/creating-actions.md` (Aktionserstellung und -überprüfung).
+Erster Durchlauf-Journey: `help/guides/create-app.md` (Infrastruktureinrichtung), dann `help/guides/creating-actions.md` (Aktionserstellung und -überprüfung).
 
 ### Konzept
 
@@ -27,7 +27,7 @@ Erläutert die Beziehung von Teilen, ohne dass sie zu einem Vorgangs- oder Feldk
 - Erläutern Sie, was die einzelnen Teile bewirken, wie sie den Benutzenden angezeigt werden und wo Änderungen vorgenommen werden können.
 - Behalten Sie Build-Tools, Dateipfade, Protokollaufrufe und Code-Verträge in den verknüpften technischen Handbüchern oder Referenzen bei, nicht in der allgemeinen Übersicht.
 - Verwenden Sie ein kleines Diagramm, wenn es das Verständnis verbessert.
-- Beibehalten nützlicher vorhandener Diagramme beim Vereinfachen einer Seite; Vereinfachen der Beschriftungen, anstatt die visuelle Erläuterung zu entfernen.
+- Beibehalten nützlicher vorhandener Diagramme beim Vereinfachen einer Seite; Vereinfachen der Beschriftungen, anstatt die visuelle Erklärung zu entfernen.
 - Link zu Tutorials, Anleitungen und Referenzen.
 
 ### Anleitung
@@ -59,25 +59,25 @@ Beginnt mit einem beobachtbaren Symptom.
 
 ## Kanonische Terminologie
 
-- **Adobe LLM Apps** - Vollständiger Produktname bei der ersten Erwähnung.
-- **LLM App** - eine vom Produkt verwaltete App.
-- **Playground** - die von Adobe gehostete Option: **In Playground versuchen** auf der Begrüßungsseite oder **Playground-App erstellen** im App-Menü. Adobe erstellt und hostet die GitHub-Repositorys, generiert Aktionen auf der Website, prüft sie und stellt sie im Staging bereit. Zuvor „LLM Apps Managed Infrastructure“ (**Lassen Sie uns damit umgehen**); verwenden Sie nicht die alten Begriffe. Verwenden Sie die eigene Beschreibung der Benutzeroberfläche (Sandbox-Umgebung; Migration noch nicht verfügbar) und stellen Sie keine anderen Ansprüche auf Produktionsberechtigung.
-- **LLM-App erstellen** - Begrüßungsseiteneintrag für eine App mit Ihren eigenen Repositorys, die zu Cloud Manager hinzugefügt wurden (Assistent: Einrichtung der Aktionsinfrastruktur → Einrichtung der Widget-Infrastruktur → App-Details). Es ist nicht erforderlich, Aktionen manuell zu schreiben. Der Standardpfad beginnt mit zwei leeren Repositorys, die von der Plattform initialisiert werden. Kompatible vorhandene Projekte sind optional.
+- **Adobe LLM-Apps** - Vollständiger Produktname bei der ersten Erwähnung.
+- **LLM-App** - eine vom Produkt verwaltete App.
+- **Playground** - die von Adobe gehostete Option: **Versuchen Sie es auf Playground** auf der Begrüßungsseite oder **Erstellen Sie eine Playground-App** im App-Menü. Adobe erstellt und hostet die GitHub-Repositorys, generiert Aktionen auf der Website, prüft sie und stellt sie im Staging bereit. Zuvor „LLM Apps Managed Infrastructure“ (**Lassen Sie uns diese behandeln**); verwenden Sie nicht die alten Begriffe. Verwenden Sie die eigene Beschreibung der Benutzeroberfläche (Sandbox-Umgebung; Migration noch nicht verfügbar) und stellen Sie keine anderen Ansprüche auf Produktionsberechtigung.
+- **LLM-App erstellen** — Begrüßungsseiteneintrag für eine App mit eigenen Repositorys, die zu Cloud Manager hinzugefügt wurden (Assistent: Einrichtung der Aktionsinfrastruktur → Einrichtung der Widget-Infrastruktur → App-Details). Es ist nicht erforderlich, Aktionen manuell zu schreiben. Der Standardpfad beginnt mit zwei leeren Repositorys, die von der Plattform initialisiert werden. Kompatible vorhandene Projekte sind optional.
 - **Repository-Zugriff** — Einstellungen > Allgemeiner Abschnitt, in den Playground-Apps GitHub-Mitarbeiter einladen (Kann bearbeiten/Kann anzeigen, bis zu 10).
-- **Aktionen automatisch erstellen** - Empfohlene Auswahl zur Aktionserstellung auf der App-Seite einer App mit eigenen Repositorys.
-- **Build my actions** - Schaltfläche, die die Erstellung von Web-basierten Aktionen startet.
-- **Action** - Funktion, die der LLM-Plattform bereitgestellt wird.
+- **Aktionen automatisch erstellen** — empfohlene Auswahl zur Aktionserstellung auf der App-Seite einer App mit eigenen Repositorys.
+- **Meine Aktionen erstellen** — Schaltfläche, mit der die Erstellung einer Website-basierten Aktion gestartet wird.
+- **Aktion** - Funktion wird für die LLM-Plattform verfügbar gemacht.
 - **Aktionsmetadaten** - Name, Beschreibung, Schema, Anmerkungen, Sichtbarkeit und Widget-Konfiguration, die von LLM-Apps gespeichert werden.
-- **Sichtbarkeit** - der Ein-/Ausschalter für die Aktion der App-Seite. Sie steuert, ob die nächste Bereitstellung die Aktion enthält. Der Aktionseditor hat keinen separaten aktivierten Schalter. Seine Modell- und Widget-Belichtungseinstellungen dienen einem anderen Zweck.
-- **Action Handler** - Server-seitige Funktion im Handler-Repository.
+- **Sichtbarkeit** - Ein-/Ausschalter der App-Seite. Sie steuert, ob die nächste Bereitstellung die Aktion enthält. Der Aktionseditor hat keinen separaten aktivierten Schalter. Seine Modell- und Widget-Belichtungseinstellungen dienen einem anderen Zweck.
+- **Aktionshandler** — Server-seitige Funktion im Handler-Repository.
 - **Code-Kennung** - Unveränderliche Aktionskennung, die in MCP-Aufrufen verwendet wird und sich vom Anzeigenamen unterscheidet. Die generierten Handler- und Blockordnernamen verwenden ein Formular mit Bindestrichen. Die Laufzeit löst auch Unterstriche in der Kennung in Bindestriche in Handlerpfaden auf.
-- **Handler-Repository** - Repository mit Handlern und Tests, die beim Einrichten der **-** beim Verbinden Ihrer eigenen Repositorys ausgewählt wurden.
-- **EDS-Repository** - Repository, das Widget-Blöcke und Inhalte enthält.
-- **Widget** — visuelle Antwort, die in der LLM-Plattform gerendert wird.
-- **`structuredContent`** - Vom Widget verwendete Daten zu strukturierten Aktionsergebnissen. Beschreiben Sie sie nicht als privat, nicht modell-sichtbar oder ohne Token. Sie ist Teil des MCP-Ergebnisses, das an den Host übermittelt wird.
-- **MCP Server URL** - Bereitgestellter Endpunkt, der bei einer LLM-Plattform registriert ist.
-- **ChatGPT-Plug** - die ChatGPT-Integration, die aus einer MCP-Server-URL erstellt wurde.
-- **Staging** und **Produktion** Bereitstellungsumgebungen.
+- **Handler-Repository** - Repository mit Handlern und Tests, das beim Einrichten der **Aktionsinfrastruktur** beim Verbinden Ihrer eigenen Repositorys ausgewählt wurde.
+- **EDS-Repository** — Repository mit Widget-Blöcken und Inhalten.
+- **Widget** - Visuelle Antwort, die in der LLM-Plattform gerendert wird.
+- **`structuredContent`** - Strukturierte Aktionsergebnisdaten, die vom Widget verwendet werden. Beschreiben Sie sie nicht als privat, nicht modell-sichtbar oder ohne Token. Sie ist Teil des MCP-Ergebnisses, das an den Host übermittelt wird.
+- **MCP-Server-URL** — bereitgestellter Endpunkt, der bei einer LLM-Plattform registriert ist.
+- **ChatGPT-Plug-in** - die aus einer MCP-Server-URL erstellte ChatGPT-Integration.
+- **Staging** und **Produktion** — Bereitstellungsumgebungen.
 
 Wechseln Sie nicht in einem Prosa mit Benutzerzugriff zwischen „tool“ und „action“, es sei denn, Sie erklären ein MCP-Protokolldetail.
 
@@ -94,5 +94,5 @@ Das Produkt ist plattformunabhängig: Der MCP-Server funktioniert mit jeder unte
 
 Das Erstellen einer neuen Aktion und das Einbringen eines EDS-Projekts sind erweiterte Verzweigungen und nicht die standardmäßige Erstausführungs-Journey.
 
-Der BYO EDS Guide ist derzeit mit `hidefromtoc: true` im Inhaltsverzeichnis ausgeblendet.
+Das BYO EDS-Handbuch ist derzeit mit `hidefromtoc: true` im Inhaltsverzeichnis ausgeblendet.
 Behalten Sie diesen Status bei, es sei denn, der Benutzer fragt nach der Wiederherstellung des Navigationseintrags.
