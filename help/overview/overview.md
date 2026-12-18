@@ -15,7 +15,7 @@ Mit [!DNL Adobe LLM Apps] kann Ihre Marke nützliche Aktionen wie Produkterkennu
 
 **In diesem Handbuch:** Erfahren Sie, was [!DNL LLM Apps] tut, welche Schlüsselkonzepte hinter einer App stecken und wie Sie mit der Erstellung Ihrer ersten App beginnen.
 
->[!VIDEO](https://video.tv.adobe.com/v/3504875/?learn=on&enablevpops)
+>[!VIDEO](https://video.tv.adobe.com/v/3504882/?captions=ger&learn=on&enablevpops)
 
 Sie können [!DNL LLM Apps] unter [[!DNL AEM Experience Hub]](https://experience.adobe.com/de/experiencemanager/) öffnen oder direkt unter [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps) aufrufen.
 
