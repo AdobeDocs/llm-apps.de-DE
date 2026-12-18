@@ -74,7 +74,7 @@ Nach Abschluss des Setups zeigt die App-Seite **Ihren Startpfad** und **Wie man 
 
 1. **Testen Sie Ihre App und teilen Sie den Link mit Ihren Teamkollegen.** Select **[!UICONTROL URL kopieren]**, um den Link **[!UICONTROL Testumgebung]**, die Staging-MCP-Server-URL der App, zu kopieren. Testen Sie damit die App in [ChatGPT](/help/guides/test-in-chatgpt.md) oder [Claude](/help/guides/test-in-claude.md) und teilen Sie sie mit Ihrem Team. Select **[!UICONTROL Eine Testanleitung finden Sie unter Richtlinien]**.
 1. **Überprüfen Sie die Aktionen und Widgets, die wir für Sie erstellt haben.** Jede Karte zeigt eine Aktion und eine Vorschau ihres Widgets an. Select **[!UICONTROL Aktionen verwalten]**, um die Aktionen zu öffnen, zu bearbeiten oder neue hinzuzufügen. Siehe [Überprüfen der generierten Aktionen](/help/guides/creating-actions.md#review-generated-actions).
-1. **Passen Sie Ihre App an und stellen Sie Ihre Änderungen bereit.** Ändern Sie die Geschäftslogik im Handler-Repository oder in der Benutzeroberfläche im Widget-Repository und wählen Sie dann **[!UICONTROL Bereitstellen]**. Hilfe zur Anpassung von Select ****. Siehe [Generierten Handler anpassen](/help/guides/customize-handler.md) und [Generiertes Widget anpassen](/help/guides/widgets.md).
+1. **Passen Sie Ihre App an und stellen Sie Ihre Änderungen bereit.** Ändern Sie die Geschäftslogik im Handler-Repository oder in der Benutzeroberfläche im Widget-Repository und wählen Sie dann **[!UICONTROL Bereitstellen]**. Hilfe zur Anpassung von Select **&#x200B;**. Siehe [Generierten Handler anpassen](/help/guides/customize-handler.md) und [Generiertes Widget anpassen](/help/guides/widgets.md).
 
 ### Arbeiten in den Playground-Repositorys {#playground-repository-access}
 
@@ -104,7 +104,7 @@ Wählen Sie auf der Startseite **[!UICONTROL LLM-App erstellen]**. Sie können a
 
 - Die Berechtigungen zum Verwalten von Apps in der AEM-Umgebung, zu der die App gehören wird: Zugriff auf das [!DNL Cloud Manager]-Programm, die **Entwicklerrolle**, eine [!DNL App Builder]-Berechtigung und **AEM-Administratoren**-Mitgliedschaft in der Umgebung. Siehe [Berechtigungen zum Erstellen und Verwalten von Apps](/help/guides/permissions.md).
 - Zwei Repositorys im selben [!DNL Cloud Manager]-Programm, eines für Aktions-Handler und eines für Widgets. Leere Repositorys sind in Ordnung, einschließlich eines Repositorys, das nur die README enthält, die von seinem Git-Host erstellt wurde.
-- Beide Repositorys [ wurden Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) als private Repositorys hinzugefügt, wobei die Eigentümerschaft validiert wurde und der Status **Bereit** ist. [!DNL Cloud Manager] muss in der Lage sein, ihnen zu schreiben. Ein schreibgeschütztes Zugriffstoken reicht nicht aus.
+- Beide Repositorys [&#x200B; wurden Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) als private Repositorys hinzugefügt, wobei die Eigentümerschaft validiert wurde und der Status **Bereit** ist. [!DNL Cloud Manager] muss in der Lage sein, ihnen zu schreiben. Ein schreibgeschütztes Zugriffstoken reicht nicht aus.
 
 Es werden nur Repositorys aufgelistet, die Sie selbst hosten. Von Adobe in [!DNL Cloud Manager] gehostete Repositorys werden nicht unterstützt.
 

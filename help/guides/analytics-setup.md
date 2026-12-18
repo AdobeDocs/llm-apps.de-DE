@@ -31,7 +31,7 @@ Führen Sie alle als **Erforderlich** markierten Schritte für die von Ihnen ver
 | [1. Identity-Namespace erstellen](#identity-namespace) | Erforderlich | Erforderlich |
 | [2. Schema](#schema) erstellen | Erforderlich | Erforderlich |
 | [3. Datensatz erstellen](#dataset) | Nicht erforderlich | Erforderlich |
-| [4. Report Suite ](#report-suite) vorbereiten | Erforderlich | Nicht erforderlich |
+| [4. Report Suite &#x200B;](#report-suite) vorbereiten | Erforderlich | Nicht erforderlich |
 | [5. Datenstrom erstellen](#datastream) | Erforderlich | Erforderlich |
 | [6. Analytics aktivieren und für Staging](#enable-analytics) bereitstellen | Erforderlich | Erforderlich |
 | [7. Verbindung und Datenansicht erstellen](#cja) | Nicht erforderlich | Erforderlich |

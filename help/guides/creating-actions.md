@@ -15,7 +15,7 @@ ht-degree: 0%
 
 Aktionen sind die Funktionen, die Ihre App innerhalb einer LLM-Konversation bietet, z. B. Produkte finden, die Verfügbarkeit überprüfen oder einen Service buchen. Der Handler jeder Aktion führt die Aufgabe aus, und ein optionales Widget stellt das Ergebnis dar.
 
-Wie Sie Aktionen erhalten, hängt davon ab, wie Sie [ die App erstellt haben](/help/guides/create-app.md):
+Wie Sie Aktionen erhalten, hängt davon ab, wie Sie [&#x200B; die App erstellt haben](/help/guides/create-app.md):
 
 - **Playground-App:** Die Plattform generiert die Aktionen von der eingegebenen Website, prüft sie und stellt die App automatisch für die Staging-Umgebung bereit. Wechseln Sie zu [Überprüfen Sie die generierten Aktionen](#review-generated-actions), um sie zu überprüfen oder zu ändern.
 - **Programm mit Ihren eigenen Repositorys:** Wählen Sie aus, wie Aktionen von der App-Seite erstellt werden sollen, wie unten beschrieben.
