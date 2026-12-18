@@ -1,9 +1,9 @@
 ---
 title: Endbenutzer bei Ihrem eigenen Identitätsanbieter authentifizieren
 description: Aktivieren Sie die Endbenutzerauthentifizierung für Ihre Adobe-LLM-App, damit eine unterstützte LLM-Plattform den Benutzer bei Ihrem Identitätsanbieter anmeldet, bevor geschützte Aktionen aufgerufen werden.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2151'
+source-wordcount: '2161'
 ht-degree: 0%
 ---
 
@@ -54,6 +54,7 @@ Authentifizierung **pro Umgebung konfigurieren**. Die Einstellungen für die **[
 - Ein OAuth 2.1- oder OpenID Connect-Identitätsanbieter, der **JWT**-Zugriffstoken ausgibt, die mit einem asymmetrischen Algorithmus signiert sind. Opake Token und HMAC-signierte Token werden nicht unterstützt. Siehe [Token-Anforderungen](/help/reference/authentication-reference.md#token-requirements).
 - Administratorzugriff auf diesen Identitätsanbieter, um eine API und einen Client zu registrieren.
 - Die Mobile App wird mindestens einmal in der Umgebung bereitgestellt, die Sie konfigurieren. Die bereitgestellte MCP-Server-URL ist der Wert, auf den Ihre Token angewendet werden müssen.
+- Für eine App mit eigenen Repositorys: [Berechtigung, die App zu ändern](/help/guides/permissions.md#own-repositories). Wenn die App **[!UICONTROL Schreibgeschützt]** anzeigt, siehe [Schreibgeschützte Apps](/help/guides/permissions.md#read-only).
 
 ## Kopieren der Ressourcenkennung
 
@@ -135,7 +136,7 @@ Select **[!UICONTROL Speichern]**, wenn Sie fertig sind. Änderungen an Authenti
 
 >[!NOTE]
 >
->Die aktuelle -Laufzeit unterstützt dieses gemischte Authentifizierungsverhalten, das anhand von Version 1.1.5 überprüft wurde. Ältere bereitgestellte Anwendungen erfordern möglicherweise eine Aktualisierung und Neubereitstellung zur Laufzeit. Einige UI-Builds zeigen weiterhin eine alte Warnung an, dass Claude eine Authentifizierung für den gesamten Connector erfordert. Überprüfen Sie die bereitgestellte Laufzeit und verwenden Sie die aktuelle Option **[!UICONTROL Bei Bedarf anmelden]** von Claude, anstatt sich auf die Warnung zu verlassen.
+>Die aktuelle -Laufzeit unterstützt dieses gemischte Authentifizierungsverhalten, das anhand von Version 1.1.5 überprüft wurde. Ältere bereitgestellte Anwendungen erfordern möglicherweise eine Aktualisierung und Neubereitstellung zur Laufzeit. Überprüfen Sie die bereitgestellte Laufzeit und verwenden Sie die aktuelle Option **[!UICONTROL Bei Bedarf anmelden]** von Claude.
 
 ## Änderung bereitstellen
 
@@ -210,7 +211,7 @@ Ihr vorhandenes Plug-in oder Connector verwendet die aktualisierte Konfiguration
 
 ### [!DNL ChatGPT]
 
-Legen Sie im Dialogfeld **[!UICONTROL Neues Plug-in]** die **[!UICONTROL Authentifizierung]** so fest, dass sie mit der Konfiguration der Aktionen der App übereinstimmt:
+Wählen Sie auf [chatgpt.com/plugins](https://chatgpt.com/plugins) **[!UICONTROL Hinzufügen]** und dann **[!UICONTROL Benutzerdefinierten MCP-Server hinzufügen]**. Wählen Sie die Authentifizierungsmethode aus, die der Konfiguration der Aktionen der App entspricht:
 
 | Aktionen Ihrer App | Auswahl |
 |--------------------|--------|

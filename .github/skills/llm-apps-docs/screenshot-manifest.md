@@ -1,7 +1,7 @@
 ---
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2435'
+source-wordcount: '2517'
 ht-degree: 2%
 ---
 # Screenshot-Manifest
@@ -24,7 +24,7 @@ Ausgabeverzeichnis: `help/assets/guide-infrastructure/`
 | Dateiname | Status und nützlicher Kontext | Empfohlener Alternativtext |
 |---|---|---|
 | `create-options.png` | Kopfzeile der Begrüßungsseite mit **LLM-App erstellen** und **Im Playground versuchen** und deren Untertitel; Begrüßung maskiert; Hinweisen auf beiden Schaltflächen | Startseite - LLM-App erstellen und im Playground ausprobieren |
-| `playground-app-details.png` | Dialogfeld für Playground **App-Details**: Spielfeldname, öffentliche Website, **Wir haben Ihre Website erreicht.**, kein Programm ausgewählt. Hinweis auf Website-URL und Website überprüfen. Nachher verwerfen | Erstellen der LLM-App - Playground-App-Details mit einer überprüften Website-URL |
+| `playground-app-details.png` | Dialog Playground **App-Details**: Spielfeldname, öffentliche Website, ein AEM-Programm und AEM-Umgebung ausgewählt (Werte maskiert), und die Manager beachten; Hinweis auf **Wer kann diese App verwalten?**. Nachher verwerfen | Erstellen der LLM-App - Playground-App-Details mit dem AEM-Programm und der -Umgebung |
 | `playground-home.png` | Playground-App-Seite nach der Einrichtung: Ihr Pfad zum Launch, die Testumgebung, generierte Aktionskarten, Bereitstellen. maskierte URL der Testumgebung; Hinweisen zum Kopieren der URL, Verwalten von Aktionen, Bereitstellen | Playground-App-Seite - Link testen, generierte Aktionen und bereitstellen |
 | `playground-repository-access.png` | Einstellungen > Allgemein: Repository-Namen (maskiert) und Repository-Zugriff mit umrandeter Einladungszeile; keine Einladung gesendet | Programmeinstellungen - Repository-Zugriff |
 | `action-repository.png` | Cloud Manager-Programm und -Repository ausgewählt, **Repository validiert** (Assistenten-Kopfzeile abgeschnitten) | Einrichtung der Aktionsinfrastruktur - Cloud Manager-Programm und -Repository ausgewählt |
@@ -32,7 +32,12 @@ Ausgabeverzeichnis: `help/assets/guide-infrastructure/`
 | `widget-repository.png` | Nicht-GitHub-Widget-Repository validiert, **Edge Delivery Services-Site** Hinweis | Einrichtung der Widget-Infrastruktur - Widget-Repository validiert und mit seiner verknüpften EDS-Site verknüpft |
 | `settings-repositories.png` | Einstellungen > Repository mit sowohl Cloud Manager-Repository-Karten als auch der verknüpften Site | Anwendungseinstellungen - Abschnitt „Repository“ |
 
-Letzte Erfassung von `create-options.png`, `playground-app-details.png`, `playground-home.png` und
+Letzte Erfassung von `playground-app-details.png`: 18.12.2026, lokale Benutzeroberfläche (`main` bei 9c1ccb1) innerhalb der einheitlichen Staging-Umgebung
+Shell, Freskopen, Fixturwerte in einem nicht gespeicherten Assistenten, der verworfen wurde. Wird auch von verwendet
+`/help/guides/permissions.md`. Noch nicht in Produktion verifiziert. Das Steuerelement **Website überprüfen** wurde entfernt
+über die Benutzeroberfläche (b3c3251) und ist nicht mehr dokumentiert.
+
+Letzte Erfassung von `create-options.png`, `playground-home.png` und
 `playground-repository-access.png`: 26.11.2026, lokale Benutzeroberfläche (`main` auf cd2e7ba) innerhalb der einheitlichen Staging-Umgebung
 Shell (`experience-stage.adobe.com`), Frescopa Playground Fixture App. Noch nicht in Produktion verifiziert.
 Nicht erfasst: die Playground-Setup-Fortschrittseite (erfordert das Erstellen einer App) und das eigene Repository
@@ -153,7 +158,7 @@ Fügen Sie Links für Artikelbilder hinzu, bis die tatsächlichen Aufnahmen bere
 | `thread-entrypoint-open.png` | Home-Dashboard neben einer Konversation | Startseiten-Dashboard neben einer ChatGPT-Konversation öffnen |
 | `file-entrypoint.png` | Ungespeicherter Dateieinstiegspunkt mit .csv | Dateieinstiegspunkt - bietet einen benutzerdefinierten Viewer für CSV-Dateien |
 | `entrypoint-icon.png` | Nicht gespeicherte optionale Symbol-URL, die von den ausgewählten Einstiegspunkten der Aktion freigegeben wird | Einstiegspunktsymbol - Festlegen eines optionalen Symbols für eine freigegebene Aktion |
-| `display-settings.png` | Modellstart-Voreinstellung, unterstützte Ressourcenmodi und erste Anzeige bei Host-Standardwerten | Anzeigemodus - Voreinstellungen für Ressourcen und Modellstart bei Standardeinstellungen |
+| `display-settings.png` | Unterstützte Ressourcenanzeigemodi (Inline, Vollbild) und **Erstanzeige** bei den Host-Standardwerten; Hinweisen auf beiden. Zuletzt erfasst 2026-12-18 aus einem nicht gespeicherten Dialogfeld **Neue Aktion erstellen** (lokale Benutzeroberfläche `main` bei 9c1ccb1, Staging-Unified Shell), danach abgebrochen | Anzeigemodus - Unterstützte Modi und Erstanzeige bei Standardeinstellungen |
 | `composer-mentions.png` | Die Aktion „Nur Text“ mit aktiviertem Umschalter für die Erwähnung wird in der Suche erwähnt | Erwähnungen suchen - Composer-Erwähnungen aktiviert |
 | `composer-mentions-query.png` | Details zur Aktion bei der Suche mit einer optionalen Eingabe für eine Zeichenfolgenabfrage | Suchbegriffe - optionale Zeichenfolgeneingabe mit dem Namen „query“ |
 | `composer-mentions-conflict.png` | Umschalter für Erwähnung und Warnung beim Benennen des vorhandenen Anbieters deaktiviert | Composer erwähnt nicht verfügbar, da Search Mentions bereits der Anbieter ist |
