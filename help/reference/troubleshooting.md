@@ -1,9 +1,9 @@
 ---
 title: Fehlerbehebung bei Adobe LLM-Apps
 description: Beheben von Problemen mit der allgemeinen Infrastruktur, der Aktionserstellung, dem Handler, dem Widget, der Bereitstellung, der Authentifizierung und der LLM-Plattformverbindung.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1674'
+source-wordcount: '1847'
 ht-degree: 1%
 ---
 
@@ -20,8 +20,12 @@ Beginnen Sie mit dem beobachtbaren Symptom. Geben Sie während der Fehlerbehebun
 | Symptom | Was Sie versuchen sollten |
 |---------|-------------|
 | Einrichtung der Playground-App schlägt fehl | Lesen Sie den Fehler unter **[!UICONTROL Setup wurde nicht abgeschlossen]**. Wählen Sie dann **[!UICONTROL Erneut versuchen]** aus. Wenn die Seite den Fortschritt nicht überprüfen kann, wählen Sie **[!UICONTROL Erneut überprüfen]**; Setup wird im Hintergrund fortgesetzt. Wenn **[!UICONTROL Ihre App nicht für Staging bereitgestellt wurde]** angezeigt wird, überprüfen Sie die Aktionen und stellen Sie die App selbst bereit. Siehe [Playground-App erstellen](/help/guides/create-app.md#playground-setup) |
-| **[!UICONTROL Website überprüfen]** kann die Website nicht erreichen | Vergewissern Sie sich, dass es sich bei der Adresse um eine öffentliche HTTPS-Website handelt, die ohne Anmeldung geladen wird, und überprüfen Sie sie erneut. Die Prüfung öffnet die Site auf die gleiche Weise wie die Aktionserstellung. Siehe [Playground-App erstellen](/help/guides/create-app.md#playground) |
 | Kein AEM-Programm verfügbar | Bitten Sie Ihren Administrator um Programmzugriff. Wenn das Laden fehlgeschlagen ist, wählen Sie **Programme erneut laden** |
+| Keine AEM-Umgebung ist geeignet oder kann in der ausgewählten Umgebung nicht erstellt werden | Sie benötigen die Entwicklerrolle, den aktiven App Builder-Zugriff und die Mitgliedschaft unter **Benutzenden** im AEM-Administratorprofil für die Autoren- oder Veröffentlichungsinstanz in dieser Umgebung. Siehe [Berechtigungen zum Erstellen und Verwalten von Apps](/help/guides/permissions.md#own-repositories) |
+| Die App zeigt **[!UICONTROL Schreibgeschützt]** an oder ihre Schaltflächen sind nicht verfügbar | Select **[!UICONTROL Schreibgeschützt]**, um den fehlenden Zugriff anzuzeigen, und dann Admin darum bitten. Wenn **[!UICONTROL Wir konnten Ihren Zugriff nicht überprüfen.]** stattdessen angezeigt wird, aktualisieren Sie die Seite. Siehe [Schreibgeschützte Apps](/help/guides/permissions.md#read-only) |
+| Eine Änderung oder Bereitstellung schlägt mit einem Berechtigungsfehler fehl | Jede Änderung an einer App mit eigenen Repositorys erfordert denselben Zugriff. Laden Sie die Seite neu. Wenn in der App **[!UICONTROL Schreibgeschützt]** angezeigt wird, wählen Sie diese aus, um den fehlenden Zugriff anzuzeigen, und bitten Sie dann Ihren Administrator darum. Siehe [Berechtigungen zum Erstellen und Verwalten von Apps](/help/guides/permissions.md#own-repositories) |
+| **[!UICONTROL Diese App mit einer AEM-Umgebung verknüpfen]** wird angezeigt | Die App wurde erstellt, bevor die Apps mit einer Umgebung verknüpft wurden, sodass sie niemand bearbeiten kann. Select, seine Umgebung und sein Programm Wenn die Anwendung keine hat, wählen Sie **[!UICONTROL App verknüpfen]**. Siehe [Vorhandene App verknüpfen](/help/guides/permissions.md#link-existing-app) |
+| Repository-Validierungsaufgaben für die Entwicklerrolle oder AEM-Administratorzugriff | Bitten Sie Ihren Administrator um den aufgelisteten Zugriff und wählen Sie dann **Repository validieren** erneut aus. Siehe [Berechtigungen zum Erstellen und Verwalten von Apps](/help/guides/permissions.md#own-repositories) |
 | Neue Repositorys werden nicht angezeigt | Fügen Sie das Repository dem Cloud Manager-Programm als privates Repository hinzu und warten Sie, bis sein Status **Bereit** ist, und öffnen Sie dann die Repository-Liste erneut. Von Adobe in Cloud Manager gehostete Repositorys werden nicht unterstützt |
 | Keine Edge Delivery Services-Site verknüpft | Ein Widget-Repository, das sich nicht auf GitHub befindet, muss mit einer EDS-Site in Cloud Manager mit Bring Your Own Git verknüpft sein. Verknüpfen Sie es und wählen Sie dann erneut **Repository validieren**. Siehe [Eigenes Git mitbringen](https://www.aem.live/developer/byo-git) |
 | Die Repository-Validierung der Aktion oder des Widgets schlägt fehl | Verwenden Sie ein kompatibles vorhandenes Projekt oder ein leeres Repository. Separate Repositorys für Aktionen und Widgets verwenden und dann **Repository validieren** erneut auswählen |
@@ -47,7 +51,7 @@ Beginnen Sie mit dem beobachtbaren Symptom. Geben Sie während der Fehlerbehebun
 |---------|-------------|
 | Widget wird nicht dargestellt | Überprüfen der Skript-URL, Widget-URL, HTTPS, EDS-Veröffentlichung, CSP-Domains und CORS-Header |
 | Widget wird gerendert, zeigt aber keine Daten an | Rufen Sie den Handler mit MCP Inspector auf und vergleichen Sie seine `structuredContent`-Form mit den aus `bridge.toolResult` gelesenen Feldern |
-| Widget funktioniert in der direkten Vorschau, aber nicht in ChatGPT | Die direkte Vorschau kann Beispieldaten verwenden. Testen des bereitgestellten Handler-Ergebnisses und Überprüfen, ob der EDS-Ursprung durch CORS und CSP zulässig ist |
+| Widget funktioniert in der direkten Vorschau, aber nicht in der LLM-Plattform | Die direkte Vorschau kann Beispieldaten verwenden. Testen des bereitgestellten Handler-Ergebnisses und Überprüfen, ob der EDS-Ursprung durch CORS und CSP zulässig ist |
 | Browser-Anfrage ist blockiert | Fügen Sie nur den erforderlichen Ursprung zum richtigen CSP-Feld hinzu und stellen Sie erneut bereit |
 | HTTP-Kopfzeilen-Editor kann die Konfiguration nicht speichern | Verwenden Sie den [AEM-Konfigurationsdienst](https://aem.live/docs/config-service-setup) oder bitten Sie den EDS-Administrator, die Konfiguration der Website-Header zu initialisieren |
 
