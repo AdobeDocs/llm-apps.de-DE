@@ -104,7 +104,7 @@ Wählen Sie auf der Startseite **[!UICONTROL LLM-App erstellen]**. Sie können a
 
 - Die Berechtigungen zum Verwalten von Apps in der AEM-Umgebung, zu der die App gehören wird: Zugriff auf das [!DNL Cloud Manager]-Programm, die **Entwicklerrolle**, eine [!DNL App Builder]-Berechtigung und **AEM-Administratoren**-Mitgliedschaft in der Umgebung. Siehe [Berechtigungen zum Erstellen und Verwalten von Apps](/help/guides/permissions.md).
 - Zwei Repositorys im selben [!DNL Cloud Manager]-Programm, eines für Aktions-Handler und eines für Widgets. Leere Repositorys sind in Ordnung, einschließlich eines Repositorys, das nur die README enthält, die von seinem Git-Host erstellt wurde.
-- Beide Repositorys [&#x200B; wurden Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) als private Repositorys hinzugefügt, wobei die Eigentümerschaft validiert wurde und der Status **Bereit** ist. [!DNL Cloud Manager] muss in der Lage sein, ihnen zu schreiben. Ein schreibgeschütztes Zugriffstoken reicht nicht aus.
+- Beide Repositorys [&#x200B; wurden Cloud Manager](https://experienceleague.adobe.com/de/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) als private Repositorys hinzugefügt, wobei die Eigentümerschaft validiert wurde und der Status **Bereit** ist. [!DNL Cloud Manager] muss in der Lage sein, ihnen zu schreiben. Ein schreibgeschütztes Zugriffstoken reicht nicht aus.
 
 Es werden nur Repositorys aufgelistet, die Sie selbst hosten. Von Adobe in [!DNL Cloud Manager] gehostete Repositorys werden nicht unterstützt.
 
